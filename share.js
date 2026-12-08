@@ -34,13 +34,15 @@
   const D = { bg:'#1e1c2f', ink:'#f3ead9', soft:'#b9b2c8', muted:'#8d87a0', gold:'#d8b878' };
   const BODY = '"Menbere", "Noto Sans Ethiopic", sans-serif';
 
-  function flower(ctx, x, y, r){
-    ctx.save(); ctx.translate(x, y); ctx.strokeStyle = D.gold; ctx.lineWidth = 3.5;
-    for (let i = 0; i < 5; i++) {
-      ctx.rotate(Math.PI * 2 / 5);
-      ctx.beginPath(); ctx.ellipse(0, -r * .55, r * .3, r * .52, 0, 0, Math.PI * 2); ctx.stroke();
+  // Logo: ም (for ምሳሌ) inside a ring of diamonds, echoing the site's woven tibeb border.
+  function logo(ctx, x, y, r){
+    ctx.save(); ctx.translate(x, y); ctx.fillStyle = D.gold;
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8, s = r * (i % 2 ? .07 : .12), px = Math.cos(a) * r, py = Math.sin(a) * r;
+      ctx.beginPath(); ctx.moveTo(px, py - s); ctx.lineTo(px + s, py); ctx.lineTo(px, py + s); ctx.lineTo(px - s, py); ctx.closePath(); ctx.fill();
     }
-    ctx.beginPath(); ctx.arc(0, 0, r * .12, 0, Math.PI * 2); ctx.stroke();
+    ctx.font = `${r * 1.1}px "Brana", serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('ም', 0, r * .06);
     ctx.restore();
   }
 
@@ -49,13 +51,14 @@
     const all = [...slide.body, ...(slide.sub || []), slide.label].join(' ');
     await Promise.all([
       document.fonts.load('700 80px "Menbere"', all),
+      document.fonts.load('60px "Brana"', 'ም'),
       document.fonts.load('italic 300 34px "Menbere"', all + HANDLE + '№0123456789/→')
     ]).catch(() => {});
 
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d');
     ctx.fillStyle = D.bg; ctx.fillRect(0, 0, W, H);
-    flower(ctx, W - 120, 150, 46);
+    logo(ctx, W - 132, 160, 56);
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
 
     const X = 96, maxW = W - X * 2;
