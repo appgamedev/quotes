@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ጥንታዊ ምሳሌ · Old Tigrinya Proverbs</title>
+<meta name="description" content="Nearly 2,900 old Tigrinya proverbs (ጥንታዊ ምሳሌ ብትግርኛ) — a proverb of the day, browse by letter, search and save favourites.">
+<meta name="theme-color" content="#f4ead8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17120d" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ead8; --paper:#fbf5ea; --ink:#2a1d13; --muted:#7a6553; --line:#e3d3b9;
+  --accent:#a8521b; --accent2:#26406b; --chip:#efe2cb; --shadow:0 1px 0 #fff8 inset,0 10px 30px -18px #5a3a1a66;
+  --serif:"Noto Serif Ethiopic",serif; --sans:"Noto Sans Ethiopic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17120d; --paper:#211a13; --ink:#f1e6d3; --muted:#a8937c; --line:#3a2e22;
+  --accent:#e08a4a; --accent2:#8fb0e6; --chip:#2b2219; --shadow:0 10px 30px -18px #000;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+/* woven border, a nod to the book's cover */
+.band{height:14px;background:
+  repeating-linear-gradient(90deg,var(--accent) 0 10px,transparent 10px 14px,var(--accent2) 14px 24px,transparent 24px 28px);
+  opacity:.85;mask:linear-gradient(#000 0 0) top/100% 4px no-repeat,linear-gradient(#000 0 0) bottom/100% 4px no-repeat,
+  repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 14px) center/100% 4px no-repeat;}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:28px 0 8px;text-align:center}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.1rem,7vw,3.2rem);margin:0;letter-spacing:.04em}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.95rem}
+.sub b{color:var(--ink);font-weight:500}
+
+/* featured card */
+.hero{margin:22px 0 10px;background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:30px 26px 18px;box-shadow:var(--shadow);position:relative}
+.hero .tag{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero blockquote{margin:12px 0 18px;font-family:var(--serif);font-weight:600;font-size:clamp(1.35rem,4.6vw,1.9rem);line-height:1.65;min-height:1.7em}
+.hero blockquote span{display:block}
+.hero blockquote.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta{color:var(--muted);font-size:.8rem;margin-left:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;font-size:.92rem;
+  display:inline-flex;align-items:center;gap:6px;transition:transform .08s,background .15s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.on{color:var(--accent);border-color:var(--accent)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);padding:14px 0 10px}
+.search{width:100%;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;
+  padding:12px 14px;font:inherit;font-size:1rem}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:5px 11px;
+  font-family:var(--serif);font-size:1.05rem;min-width:40px}
+.chip.wide{font-family:var(--sans);font-size:.85rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:.85rem;margin:6px 2px 0}
+
+/* list */
+ol{list-style:none;margin:6px 0 40px;padding:0}
+li{display:flex;gap:12px;align-items:flex-start;padding:14px 4px;border-bottom:1px solid var(--line)}
+li .t{flex:1;font-family:var(--serif);font-size:1.08rem;line-height:1.75}
+li .t span{display:block}
+li.long .t{font-size:1rem}
+li .n{color:var(--muted);font-size:.72rem;padding-top:6px;min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
+li .act{display:flex;gap:2px;opacity:.55;transition:opacity .15s}
+li:hover .act,li:focus-within .act{opacity:1}
+.ic{border:0;background:none;padding:6px;border-radius:8px;font-size:1rem;line-height:1}
+.ic.on{color:var(--accent);opacity:1}
+mark{background:#f3c98b66;color:inherit;border-radius:3px}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{color:var(--muted);font-size:.82rem;padding:10px 0 40px;text-align:center}
+footer p{margin:.4em 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);
+  padding:8px 16px;border-radius:999px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+kbd{font-family:var(--sans);font-size:.75em;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <h1>ጥንታዊ ምሳሌ</h1>
+    <p class="sub"><b>Old Tigrinya Proverbs</b> · <span id="total"></span> ምሳሌታት</p>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div class="row"><span class="tag" id="heroTag">ምሳሌ ናይ ሎሚ · Proverb of the day</span></div>
+    <blockquote id="heroText"></blockquote>
+    <div class="row">
+      <button class="btn primary" id="nextBtn" title="Space">↻ ካልእ · Another</button>
+      <button class="btn" id="heroFav" aria-pressed="false">♡ ዝፈትዎ</button>
+      <button class="btn" id="heroShare">⇪ ኣካፍል</button>
+      <span class="meta" id="heroMeta"></span>
+    </div>
+  </section>
+
+  <div class="controls">
+    <input class="search" id="q" type="search" placeholder="ድለ… (Search, e.g. ሀብታም, ድኻ, ከልቢ)" autocomplete="off" enterkeyhint="search">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by letter"></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <ol id="list"></ol>
+  <div id="sentinel"></div>
+
+  <footer>
+    <p>ካብ መጽሓፍ «ጥንታዊ ምሳሌ (ብትግርኛ)» — ብሊቀ መዘምራን ሞገስ ዕቁበጊዮርጊስ ዝተጻሕፈ።</p>
+    <p>Proverbs from the book <i>Tintawi Missale (in Tigrinya)</i>, compiled by Liqe Mezemran Moges Equbegiorgis. Text was digitised with OCR from a scanned copy, so some words may contain errors.</p>
+    <p><kbd>Space</kbd> another proverb · <kbd>/</kbd> search</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="proverbs.js"></script>
+<script>
+(() => {
+  const ALL = window.PROVERBS || [];
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+  };
+  let favs = new Set(store.get('tp_favs', []));
+  const byId = new Map(ALL.map(p => [p.id, p]));
+  const text = p => p.lines.join(' ');
+  // normalise Ethiopic punctuation and spacing for search
+  const norm = s => s.replace(/[፡፣፤።፥፦?'’‘()\-–—,.]/g, ' ').replace(/\s+/g, ' ').trim();
+  ALL.forEach(p => p._n = norm(text(p)));
+
+  $('total').textContent = ALL.length.toLocaleString();
+
+  /* ---------- featured ---------- */
+  const daySeed = (() => { const d = new Date(); return d.getFullYear()*1000 + Math.floor((d - new Date(d.getFullYear(),0,0))/864e5); })();
+  const shortOnes = ALL.filter(p => !p.long);
+  let hero = shortOnes[(daySeed * 2654435761 >>> 0) % shortOnes.length];
+  function showHero(p, tag){
+    hero = p;
+    const bq = $('heroText');
+    bq.classList.remove('fade'); void bq.offsetWidth; bq.classList.add('fade');
+    bq.innerHTML = p.lines.map(l => `<span>${esc(l)}</span>`).join('');
+    $('heroTag').textContent = tag;
+    $('heroMeta').textContent = '№ ' + p.id;
+    syncHeroFav();
+  }
+  function syncHeroFav(){
+    const on = favs.has(hero.id);
+    $('heroFav').textContent = (on ? '♥' : '♡') + ' ዝፈትዎ';
+    $('heroFav').classList.toggle('on', on);
+    $('heroFav').setAttribute('aria-pressed', on);
+  }
+  function another(){
+    const pool = current.length ? current : ALL;
+    let p; do { p = pool[Math.floor(Math.random()*pool.length)] } while (pool.length > 1 && p === hero);
+    showHero(p, 'ምሳሌ · Proverb');
+  }
+  $('nextBtn').onclick = another;
+  $('heroFav').onclick = () => { toggleFav(hero.id); };
+  $('heroShare').onclick = () => share(hero);
+
+  /* ---------- filters ---------- */
+  const counts = {};
+  ALL.forEach(p => { if (!p.long) counts[p.letter] = (counts[p.letter]||0) + 1; });
+  const ORDER = 'ሀለሐመሠረሰሸቀበተቸኀነአከወዐዘየደጀገጠጨጰጸፀፈፐ';
+  const letters = Object.keys(counts).sort((a,b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const filters = [{k:'all', label:'ኩሉ · All', wide:true},
+                   ...letters.map(l => ({k:l, label:l})),
+                   {k:'long', label:'ነዊሕ · Longer', wide:true},
+                   {k:'fav', label:'♥ ዝፈትዎም', wide:true}];
+  let filter = 'all', query = '', current = ALL;
+  $('chips').innerHTML = filters.map(f =>
+    `<button class="chip${f.wide?' wide':''}" data-k="${f.k}" aria-pressed="${f.k===filter}">${f.label}</button>`).join('');
+  $('chips').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    filter = b.dataset.k;
+    [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', c === b));
+    apply();
+  };
+  let t; $('q').oninput = e => { clearTimeout(t); t = setTimeout(() => { query = norm(e.target.value); apply(); }, 120); };
+
+  /* ---------- list (incremental render) ---------- */
+  const PAGE = 80; let shown = 0;
+  function apply(){
+    current = ALL.filter(p =>
+      (filter === 'all' ? true : filter === 'long' ? p.long : filter === 'fav' ? favs.has(p.id) : (!p.long && p.letter === filter)) &&
+      (!query || p._n.includes(query)));
+    $('list').innerHTML = ''; shown = 0;
+    $('count').textContent = current.length ? `${current.length.toLocaleString()} ምሳሌታት` : '';
+    if (!current.length) {
+      $('list').innerHTML = `<div class="empty">${filter==='fav' && !query ? 'ገና ዝፈተኻዮ የለን — tap ♡ to save proverbs here.' : 'ዝተረኽበ የለን · Nothing found'}</div>`;
+      return;
+    }
+    more();
+  }
+  function hl(s){
+    if (!query) return esc(s);
+    // highlight each query word loosely
+    let out = esc(s);
+    query.split(' ').filter(Boolean).forEach(w => {
+      out = out.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'g'), m => `<mark>${m}</mark>`);
+    });
+    return out;
+  }
+  function more(){
+    const frag = document.createDocumentFragment();
+    current.slice(shown, shown + PAGE).forEach(p => {
+      const li = document.createElement('li');
+      if (p.long) li.className = 'long';
+      li.dataset.id = p.id;
+      li.innerHTML = `<span class="n">${p.id}</span>
+        <div class="t">${p.lines.map(l => `<span>${hl(l)}</span>`).join('')}</div>
+        <div class="act">
+          <button class="ic fav${favs.has(p.id)?' on':''}" aria-label="Favourite" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?'♥':'♡'}</button>
+          <button class="ic copy" aria-label="Copy">⧉</button>
+        </div>`;
+      frag.appendChild(li);
+    });
+    shown += PAGE;
+    $('list').appendChild(frag);
+  }
+  new IntersectionObserver(es => { if (es[0].isIntersecting && shown < current.length) more(); }, {rootMargin:'600px'})
+    .observe($('sentinel'));
+  $('list').onclick = e => {
+    const li = e.target.closest('li'); if (!li) return;
+    const id = +li.dataset.id;
+    if (e.target.closest('.fav')) toggleFav(id);
+    else if (e.target.closest('.copy')) copy(byId.get(id));
+    else { showHero(byId.get(id), 'ምሳሌ · Proverb'); window.scrollTo({top:0, behavior:'smooth'}); }
+  };
+
+  /* ---------- actions ---------- */
+  function toggleFav(id){
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    store.set('tp_favs', [...favs]);
+    document.querySelectorAll(`li[data-id="${id}"] .fav`).forEach(b => {
+      const on = favs.has(id); b.classList.toggle('on', on); b.textContent = on ? '♥' : '♡'; b.setAttribute('aria-pressed', on);
+    });
+    if (hero.id === id) syncHeroFav();
+    toast(favs.has(id) ? 'ተዓቂቡ · Saved' : 'ተኣልዩ · Removed');
+    if (filter === 'fav') apply();
+  }
+  async function copy(p){
+    try { await navigator.clipboard.writeText(p.lines.join('\n')); toast('ተቐዲሑ · Copied'); }
+    catch { toast('Copy not available'); }
+  }
+  async function share(p){
+    const body = p.lines.join('\n') + '\n— ጥንታዊ ምሳሌ';
+    if (navigator.share) { try { await navigator.share({text: body}); } catch {} }
+    else copy(p);
+  }
+  let tt; function toast(m){ const el=$('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),1400); }
+  function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input')) { if (e.key === 'Escape') e.target.blur(); return; }
+    if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); another(); }
+    if (e.key === '/') { e.preventDefault(); $('q').focus(); }
+  });
+
+  showHero(hero, 'ምሳሌ ናይ ሎሚ · Proverb of the day');
+  apply();
+})();
+</script>
+</body>
+</html>
