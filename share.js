@@ -7,15 +7,7 @@
   const HANDLE = '@tigrinyaproverbs';
   const TAGS = '#tigrinya #tigrinyaproverbs #ምሳሌ #eritrea #ethiopia #proverbs';
   const W = 1080, H = 1350;
-  const css = getComputedStyle(document.documentElement);
-  const C = { bg:'#f4ead8', paper:'#fbf5ea', ink:'#2a1d13', muted:'#7a6553', line:'#e3d3b9', accent:'#a8521b', accent2:'#26406b' };
 
-  function band(ctx, y){
-    for (let x = 0; x < W; x += 28) {
-      ctx.fillStyle = C.accent;  ctx.fillRect(x, y, 10, 5);      ctx.fillRect(x + 14, y + 10, 10, 5);
-      ctx.fillStyle = C.accent2; ctx.fillRect(x + 14, y, 10, 5); ctx.fillRect(x, y + 10, 10, 5);
-    }
-  }
   function wrap(ctx, text, maxW){
     const out = []; let line = '';
     for (const w of text.split(/\s+/).filter(Boolean)) {
@@ -26,77 +18,70 @@
     return out;
   }
   // Largest font size (≤ max) at which `paras` fit in the box; returns wrapped lines.
-  function fit(ctx, family, paras, maxW, boxH, max, min = 28){
-    let size = max, lines, lh;
+  function fit(ctx, tpl, paras, maxW, boxH, max, min, family){
+    let size = max, lines, lh, font;
     for (; size >= min; size -= 2) {
-      ctx.font = `${size}px ${family}`;
-      lines = paras.flatMap(l => wrap(ctx, l, maxW)); lh = size * 1.5;
+      font = tpl.replace('{s}', size + 'px ') + family;
+      ctx.font = font;
+      lines = paras.flatMap(l => wrap(ctx, l, maxW)); lh = size * 1.42;
       if (lines.length * lh <= boxH) break;
     }
-    return { size, lines, lh };
-  }
-  function drawLines(ctx, f, top, boxH, color){
-    ctx.font = `${f.size}px ${f.family}`;
-    ctx.fillStyle = color;
-    let y = top + (boxH - f.lines.length * f.lh) / 2 + f.size * 1.05;
-    for (const l of f.lines) { ctx.fillText(l, W / 2, y); y += f.lh; }
+    return { size, lines, lh, font };
   }
 
-  // slide: {label, body:[lines], small:[lines]?, hint?, page?, num?}
+  // Dark style: navy background, gold ornament + rule, big bold cream text left-aligned,
+  // italic subtitle, small label bottom-left and handle bottom-right.
+  const D = { bg:'#1e1c2f', ink:'#f3ead9', soft:'#b9b2c8', muted:'#8d87a0', gold:'#d8b878' };
+  const BODY = '"Menbere", "Noto Sans Ethiopic", sans-serif';
+
+  function flower(ctx, x, y, r){
+    ctx.save(); ctx.translate(x, y); ctx.strokeStyle = D.gold; ctx.lineWidth = 3.5;
+    for (let i = 0; i < 5; i++) {
+      ctx.rotate(Math.PI * 2 / 5);
+      ctx.beginPath(); ctx.ellipse(0, -r * .55, r * .3, r * .52, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, r * .12, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  // slide: {label, body:[lines], sub:[lines]?, page?, num?}
   async function render(slide){
-    const pfont = (css.getPropertyValue('--pfont') || '"Brana"').trim() || '"Brana"';
-    const fam = `${pfont}, "Noto Serif Ethiopic", serif`;
-    const all = [...slide.body, ...(slide.small || [])].join(' ');
+    const all = [...slide.body, ...(slide.sub || []), slide.label].join(' ');
     await Promise.all([
-      document.fonts.load(`60px ${pfont}`, all),
-      document.fonts.load('40px "Agbalumo"', 'ጥንታዊ ምሳሌ' + HANDLE),
-      document.fonts.load('30px "Menbere"', slide.label + (slide.hint || '') + '№0123456789/→')
+      document.fonts.load('700 80px "Menbere"', all),
+      document.fonts.load('italic 300 34px "Menbere"', all + HANDLE + '№0123456789/→')
     ]).catch(() => {});
 
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d');
-    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    band(ctx, 36); band(ctx, H - 51);
+    ctx.fillStyle = D.bg; ctx.fillRect(0, 0, W, H);
+    flower(ctx, W - 120, 150, 46);
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
 
-    const cx = 70, cy = 110, cw = W - 140, ch = H - 230;
-    ctx.fillStyle = C.paper; ctx.strokeStyle = C.line; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 36); ctx.fill(); ctx.stroke();
+    const X = 96, maxW = W - X * 2;
+    if (slide.page) { ctx.fillStyle = D.muted; ctx.font = '300 26px "Menbere", sans-serif'; ctx.fillText(slide.page, X, 160); }
 
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = C.ink; ctx.font = '64px "Agbalumo", serif';
-    ctx.fillText('ጥንታዊ ምሳሌ', W / 2, cy + 120);
-    ctx.fillStyle = C.accent; ctx.font = '500 26px "Menbere", sans-serif';
-    ctx.fillText(slide.label.toUpperCase(), W / 2, cy + 170);
-    ctx.fillStyle = C.line; ctx.fillRect(W / 2 - 60, cy + 200, 120, 3);
-    if (slide.page) {
-      ctx.fillStyle = C.muted; ctx.font = '24px "Menbere", sans-serif'; ctx.textAlign = 'right';
-      ctx.fillText(slide.page, cx + cw - 36, cy + 52); ctx.textAlign = 'center';
+    // measure body (largest bold size that fits) and subtitle
+    const big = fit(ctx, `700 ${'{s}'}`, slide.body, maxW, 640, 112, 44, BODY);
+    let sub = null;
+    if (slide.sub) sub = fit(ctx, `italic 300 ${'{s}'}`, slide.sub, maxW, 260, 38, 24, BODY);
+    const gap = 60, ruleGap = 70;
+    const blockH = ruleGap + big.lines.length * big.lh + (sub ? gap + sub.lines.length * sub.lh : 0);
+    let y = Math.max(300, (H - blockH) / 2 - 20);
+
+    ctx.fillStyle = D.gold; ctx.fillRect(X, y, 72, 4);
+    y += ruleGap;
+    ctx.fillStyle = D.ink; ctx.font = big.font;
+    for (const l of big.lines) { y += big.lh; ctx.fillText(l, X, y - big.lh * .22); }
+    if (sub) {
+      y += gap; ctx.fillStyle = D.soft; ctx.font = sub.font;
+      for (const l of sub.lines) { y += sub.lh; ctx.fillText(l, X, y - sub.lh * .25); }
     }
 
-    ctx.fillStyle = C.accent; ctx.globalAlpha = .12; ctx.font = '260px "Agbalumo", serif';
-    ctx.fillText('«', cx + 110, cy + 430); if (!slide.hint) ctx.fillText('»', cx + cw - 110, cy + ch - 110);
-    ctx.globalAlpha = 1;
-
-    const maxW = cw - 160;
-    let top = cy + 250;
-    const bottom = cy + ch - (slide.hint ? 230 : 170);
-    if (slide.small) {               // the riddle, repeated small above the answer
-      const s = fit(ctx, fam, slide.small, maxW, 230, 40, 24); s.family = fam;
-      const h = Math.min(230, s.lines.length * s.lh);
-      drawLines(ctx, s, top, h, C.muted);
-      top += h + 50;
-      ctx.fillStyle = C.line; ctx.fillRect(W / 2 - 40, top - 28, 80, 3);
-    }
-    const b = fit(ctx, fam, slide.body, maxW, bottom - top, slide.small ? 96 : 78); b.family = fam;
-    drawLines(ctx, b, top, bottom - top, slide.small ? C.accent2 : C.ink);
-
-    if (slide.hint) {
-      ctx.fillStyle = C.accent2; ctx.font = '500 32px "Menbere", sans-serif';
-      ctx.fillText(slide.hint, W / 2, cy + ch - 150);
-    }
-    ctx.fillStyle = C.accent; ctx.font = '48px "Agbalumo", serif';
-    ctx.fillText(HANDLE, W / 2, cy + ch - 70);
-    if (slide.num) { ctx.fillStyle = C.muted; ctx.font = '24px "Menbere", sans-serif'; ctx.fillText('№ ' + slide.num, W / 2, cy + ch - 30); }
+    // footer
+    ctx.font = '300 28px "Menbere", sans-serif'; ctx.fillStyle = D.muted;
+    ctx.fillText(slide.label + (slide.num ? '  ·  № ' + slide.num : ''), X, H - 120);
+    ctx.textAlign = 'right'; ctx.fillText(HANDLE, W - X, H - 120);
 
     return new Promise(res => cv.toBlob(bl => res({ blob: bl, url: cv.toDataURL('image/png') }), 'image/png'));
   }
@@ -109,7 +94,7 @@
   .sh-box{background:var(--paper);color:var(--ink);border-radius:18px;max-width:420px;width:100%;padding:16px;box-shadow:0 20px 60px #0006;max-height:100%;overflow:auto}
   .sh-imgs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .sh-imgs::-webkit-scrollbar{display:none}
-  .sh-imgs img{flex:0 0 100%;width:100%;scroll-snap-align:center;border-radius:10px;display:block;border:1px solid var(--line);aspect-ratio:4/5;background:var(--bg)}
+  .sh-imgs img{flex:0 0 100%;width:100%;scroll-snap-align:center;border-radius:10px;display:block;border:1px solid var(--line);aspect-ratio:4/5;background:#1e1c2f}
   .sh-dots{text-align:center;color:var(--muted);font-size:.8rem;margin-top:6px}
   .sh-box .row{margin-top:12px;justify-content:center}
   .sh-cap{font-size:.8rem;color:var(--muted);text-align:center;margin:10px 0 0}
@@ -121,15 +106,15 @@
     if (opts.answer) {   // riddle → two-picture carousel
       return {
         slides: [
-          { label: 'ሕንቅሕንቅሊተይ · Riddle', body: p.lines, hint: 'መልሲ ንምርኣይ ኣንሸራትቱ →  Swipe for the answer', page: '1 / 2', num },
-          { label: 'መልሲ · Answer', body: [opts.answer], small: p.lines, page: '2 / 2', num }
+          { label: 'ሕንቅሕንቅሊተይ', body: p.lines, sub: ['መልሲ ንምርኣይ ኣንሸራትቱ →', 'Swipe for the answer'], page: '1 / 2', num },
+          { label: 'ሕንቅሕንቅሊተይ · መልሲ', body: [opts.answer], sub: p.lines, page: '2 / 2', num }
         ],
         caption: `ሕንቅሕንቅሊተይ… 🤔\n${p.lines.join('\n')}\n\nመልሲ ንምርኣይ ኣንሸራትቱ ➡️ Swipe for the answer\n\n— ጥንታዊ ምሳሌ\n${HANDLE}\n${TAGS} #riddles #ሕንቅሕንቅሊተይ`,
         name: i => `tigrinya-riddle-${num}-${i ? 'answer' : 'riddle'}.png`
       };
     }
     return {
-      slides: [{ label: opts.label || 'ምሳሌ ትግርኛ · Tigrinya proverb', body: p.lines, num }],
+      slides: [{ label: opts.label || 'ጥንታዊ ምሳሌ', body: p.lines, num }],
       caption: `${p.lines.join('\n')}\n\n— ጥንታዊ ምሳሌ\n${HANDLE}\n${TAGS}`,
       name: () => `tigrinya-proverb-${num}.png`
     };
