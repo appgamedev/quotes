@@ -65,6 +65,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
         <button class="btn" id="gGot" hidden>✓ ረኺበዮ · Got it</button>
         <button class="btn" id="gNext">↻ ካልእ · Next</button>
         <button class="btn" id="gShare">⇪ ኣካፍል · Share</button>
+        <button class="btn" id="gEdit" hidden>✎ Fix</button>
         <span class="meta score" id="gScore"></span>
       </div>
     </section>
@@ -93,6 +94,8 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
 <div class="toast" id="toast"></div>
 
 <script src="extras.js"></script>
+<script src="corrections.js"></script>
+<script src="edit.js"></script>
 <script src="share.js"></script>
 <script>
 (() => {
@@ -149,15 +152,16 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
     $('count').textContent = items.length === R.length ? '' : `${items.length} ተረኺቡ`;
     $('list').innerHTML = items.length ? items.map(r => {
       const vis = showAll || open.has(r.n) || (query && norm(r.a).includes(query));
-      return `<li class="rd" data-n="${r.n}"><span class="n">${r.n}</span>
+      return `<li class="rd${window.EDIT?.isFixed('riddles', r.n) ? ' fixed' : ''}" data-n="${r.n}"><span class="n">${r.n}</span>
         <div class="t">${r.q.map(l => `<span>${esc(l)}</span>`).join('')}</div>
-        <span class="act">${vis ? '' : '<button class="reveal">መልሲ</button>'}<button class="ic share" aria-label="Share as pictures">⇪</button></span>
+        <span class="act">${vis ? '' : '<button class="reveal">መልሲ</button>'}<button class="ic share" aria-label="Share as pictures">⇪</button>${window.EDIT?.on ? '<button class="ic edit" aria-label="Fix spelling">✎</button>' : ''}</span>
         ${vis ? `<div class="ans"><span class="hint">መልሲ · Answer</span>${esc(r.a)}</div>` : ''}</li>`;
     }).join('') : '<div class="empty">ዝተረኽበ የለን · Nothing found</div>';
   }
   $('list').onclick = e => {
     const li = e.target.closest('li'); if (!li) return;
     const n = +li.dataset.n;
+    if (e.target.closest('.edit')) return window.EDIT.open('riddles', n);
     if (e.target.closest('.share')) { const r = R.find(x => x.n === n); return window.shareProverb({lines: r.q, n}, {answer: r.a}); }
     open.has(n) ? open.delete(n) : open.add(n); render();
   };
@@ -188,6 +192,18 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
   window.toast = m => toast(m);
   let tt; function toast(m){ const el=$('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),1200); }
 
+  if (window.EDIT?.on) {
+    $('gEdit').hidden = false;
+    $('gEdit').onclick = () => window.EDIT.open('riddles', cur.n);
+    window.EDIT.onChange = (kind, n) => {
+      const r = R.find(x => x.n === +n); if (!r) return;
+      r._n = norm(r.q.join(' ') + ' ' + r.a); render();
+      if (cur && cur.n === r.n) {
+        $('gQ').innerHTML = r.q.map(l => `<span>${esc(l)}</span>`).join('');
+        if (revealed) $('gA').innerHTML = `<span class="q">መልሲ · Answer</span>${esc(r.a)}`;
+      }
+    };
+  }
   deal(); showScore(); render();
 })();
 </script>

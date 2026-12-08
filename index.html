@@ -32,6 +32,7 @@
       <button class="btn primary" id="nextBtn" title="Space">↻ ካልእ · Another</button>
       <button class="btn" id="heroFav" aria-pressed="false">♡ ዝፈትዎ</button>
       <button class="btn" id="heroShare">⇪ ኣካፍል · Share</button>
+      <button class="btn" id="heroEdit" hidden>✎ Fix</button>
       <span class="meta" id="heroMeta"></span>
     </div>
   </section>
@@ -54,6 +55,8 @@
 <div class="toast" id="toast"></div>
 
 <script src="proverbs.js"></script>
+<script src="corrections.js"></script>
+<script src="edit.js"></script>
 <script src="share.js"></script>
 <script>
 (() => {
@@ -147,7 +150,8 @@
     const frag = document.createDocumentFragment();
     current.slice(shown, shown + PAGE).forEach(p => {
       const li = document.createElement('li');
-      if (p.long) li.className = 'long';
+      if (p.long) li.classList.add('long');
+      if (window.EDIT?.isFixed('proverbs', p.id)) li.classList.add('fixed');
       li.dataset.id = p.id;
       li.innerHTML = `<span class="n">${p.id}</span>
         <div class="t">${p.lines.map(l => `<span>${hl(l)}</span>`).join('')}</div>
@@ -155,6 +159,7 @@
           <button class="ic fav${favs.has(p.id)?' on':''}" aria-label="Favourite" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?'♥':'♡'}</button>
           <button class="ic copy" aria-label="Copy">⧉</button>
           <button class="ic share" aria-label="Share as picture">⇪</button>
+          ${window.EDIT?.on ? '<button class="ic edit" aria-label="Fix spelling">✎</button>' : ''}
         </div>`;
       frag.appendChild(li);
     });
@@ -169,6 +174,7 @@
     if (e.target.closest('.fav')) toggleFav(id);
     else if (e.target.closest('.copy')) copy(byId.get(id));
     else if (e.target.closest('.share')) window.shareProverb(byId.get(id));
+    else if (e.target.closest('.edit')) window.EDIT.open('proverbs', id);
     else { showHero(byId.get(id), 'ምሳሌ · Proverb'); window.scrollTo({top:0, behavior:'smooth'}); }
   };
 
@@ -197,6 +203,20 @@
     if (e.key === '/') { e.preventDefault(); $('q').focus(); }
   });
 
+  // edit mode: fix spelling in place
+  if (window.EDIT?.on) {
+    $('heroEdit').hidden = false;
+    $('heroEdit').onclick = () => window.EDIT.open('proverbs', hero.id);
+    window.EDIT.onChange = (kind, id) => {
+      const p = byId.get(+id); if (!p) return;
+      p._n = norm(text(p));
+      document.querySelectorAll(`li[data-id="${p.id}"]`).forEach(li => {
+        li.querySelector('.t').innerHTML = p.lines.map(l => `<span>${hl(l)}</span>`).join('');
+        li.classList.toggle('fixed', window.EDIT.isFixed('proverbs', p.id));
+      });
+      if (hero.id === p.id) showHero(p, $('heroTag').textContent);
+    };
+  }
   showHero(hero, 'ምሳሌ ናይ ሎሚ · Proverb of the day');
   apply();
 })();
