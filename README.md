@@ -10,7 +10,7 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 - **Longer sayings** (ነዊሕ ምሳሌታት) in their own section
 - **Search** across all proverbs (press <kbd>/</kbd>), with matches highlighted
 - **Favourites** saved in your browser, plus copy
-- **Share as a picture**: makes a 1080×1350 Instagram-ready image of the proverb or riddle tagged `@tigrinyaproverbs`. On phones it opens the share sheet, so you can pick Instagram; on computers it downloads the image. The caption with the tag and hashtags is copied to the clipboard, ready to paste.
+- **Share as a picture**: makes a 1080×1350 Instagram-ready image of the proverb, or a two-picture carousel for a riddle (riddle first, answer on the next picture), tagged `@tigrinyaproverbs`. On phones it opens the share sheet, so you can pick Instagram; on computers it downloads the image. The caption with the tag and hashtags is copied to the clipboard, ready to paste.
 - **Riddles page** (`riddles.html`): all 154 riddles (ሕንቅሕንቅሊተይ) with the book's answers, a guess-the-answer game with a score, tap-to-reveal answers and search
 - **Months** (`riddles.html#months`): the two sets of sayings for the 13 Ge'ez months, with the current month highlighted
 - Ge'ez fonts from [legally-free-geez-fonts](https://github.com/geezorg/legally-free-geez-fonts): **Brana** for proverbs by default, **Agbalumo** for headings and **Menbere** for the interface. A font picker lets readers switch the proverb font to Abyssinica SIL, Waldba Yebse, Ethiopic LeTewahedo, Menbere or Agbalumo.

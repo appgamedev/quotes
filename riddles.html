@@ -61,7 +61,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
         <button class="btn primary" id="gShow">መልሲ ርአ · Show answer</button>
         <button class="btn" id="gGot" hidden>✓ ረኺበዮ · Got it</button>
         <button class="btn" id="gNext">↻ ካልእ · Next</button>
-        <button class="btn" id="gShare">⇪ ኣካፍል</button>
+        <button class="btn" id="gShare">⇪ ኣካፍል · Share</button>
         <span class="meta score" id="gScore"></span>
       </div>
     </section>
@@ -129,7 +129,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
   };
   $('gGot').onclick = () => { score.got++; store.set('tr_score', score); showScore(); toast('ጽቡቕ! · Nice'); deal(); };
   $('gNext').onclick = deal;
-  $('gShare').onclick = () => window.shareProverb({lines: cur.q, n: cur.n}, {label: 'ሕንቅሕንቅሊተይ · GUESS THE RIDDLE'});
+  $('gShare').onclick = () => window.shareProverb({lines: cur.q, n: cur.n}, {answer: cur.a});
   document.addEventListener('keydown', e => {
     if (e.target.matches('input') || $('paneR').hidden) return;
     if (e.key === 'Enter') { e.preventDefault(); revealed ? deal() : $('gShow').click(); }
@@ -148,13 +148,15 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
       const vis = showAll || open.has(r.n) || (query && norm(r.a).includes(query));
       return `<li class="rd" data-n="${r.n}"><span class="n">${r.n}</span>
         <div class="t">${r.q.map(l => `<span>${esc(l)}</span>`).join('')}</div>
-        ${vis ? '' : '<button class="reveal">መልሲ</button>'}
+        <span class="act">${vis ? '' : '<button class="reveal">መልሲ</button>'}<button class="ic share" aria-label="Share as pictures">⇪</button></span>
         ${vis ? `<div class="ans"><span class="hint">መልሲ · Answer</span>${esc(r.a)}</div>` : ''}</li>`;
     }).join('') : '<div class="empty">ዝተረኽበ የለን · Nothing found</div>';
   }
   $('list').onclick = e => {
     const li = e.target.closest('li'); if (!li) return;
-    const n = +li.dataset.n; open.has(n) ? open.delete(n) : open.add(n); render();
+    const n = +li.dataset.n;
+    if (e.target.closest('.share')) { const r = R.find(x => x.n === n); return window.shareProverb({lines: r.q, n}, {answer: r.a}); }
+    open.has(n) ? open.delete(n) : open.add(n); render();
   };
   $('showAll').onclick = () => {
     showAll = !showAll; open.clear();
