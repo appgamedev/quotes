@@ -10,6 +10,8 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 - **Longer sayings** (ነዊሕ ምሳሌታት) in their own section
 - **Search** across all proverbs (press <kbd>/</kbd>), with matches highlighted
 - **Favourites** saved in your browser, plus copy and share
+- **Riddles page** (`riddles.html`): all 154 riddles (ሕንቅሕንቅሊተይ) with the book's answers, a guess-the-answer game with a score, tap-to-reveal answers and search
+- **Months** (`riddles.html#months`): the two sets of sayings for the 13 Ge'ez months, with the current month highlighted
 - Works on phones, has a dark mode, and runs offline once loaded (the only outside request is the Noto Ethiopic web font)
 
 ## Run it
@@ -23,7 +25,10 @@ The site will then be at `https://appgamedev.github.io/quotes/`.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The app (HTML, CSS and JS in one file) |
+| `index.html` | Proverbs page |
+| `riddles.html` | Riddles and month sayings page |
+| `style.css` | Styles shared by both pages |
+| `extras.js` | Riddles with answers, and month sayings |
 | `proverbs.js` | Proverb data loaded by the app |
 | `data/proverbs.json` | The same data as plain JSON: `id`, `lines`, `letter`, `long`, `scan` (the scan page it came from) |
 | `tools/` | The Python scripts used to extract the text from the scanned PDF |
@@ -39,4 +44,4 @@ and regenerate `proverbs.js` with
 python3 -c "import json;d=json.load(open('data/proverbs.json'));open('proverbs.js','w').write('window.PROVERBS='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')"
 ```
 
-The riddles (ሕንቅሕንቅሊተይ) and month sayings at the end of the book are not included yet.
+The riddles and month sayings were transcribed by reading the scanned pages directly, not by OCR, and each answer was matched to its riddle using the book's own numbered answer key.

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ሕንቅሕንቅሊተይ · Tigrinya Riddles &amp; Month Sayings</title>
+<meta name="description" content="154 traditional Tigrinya riddles (ሕንቅሕንቅሊተይ) with answers, plus sayings for the 13 months.">
+<meta name="theme-color" content="#f4ead8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17120d" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tabs{display:flex;gap:6px;justify-content:center;margin:22px 0 4px}
+.tabs button{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 16px;font-size:.95rem}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+[hidden]{display:none!important}
+
+/* riddle game card */
+.answer{margin:-4px 0 18px;min-height:2.4em;font-family:var(--serif);font-size:1.25rem;color:var(--accent2);font-weight:600}
+.answer .q{color:var(--muted);font-family:var(--sans);font-size:.8rem;font-weight:400;display:block;letter-spacing:.06em}
+.score{color:var(--muted);font-size:.85rem}
+
+/* riddle list */
+li.rd{flex-wrap:wrap}
+li.rd .t{cursor:pointer}
+li.rd .ans{flex-basis:100%;margin:6px 0 0 calc(2.6em + 12px);font-family:var(--serif);color:var(--accent2);font-weight:600;
+  border-left:3px solid var(--accent2);padding:2px 0 2px 10px}
+li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-weight:400;display:block}
+.reveal{border:1px dashed var(--line);background:none;color:var(--muted);border-radius:8px;padding:3px 10px;font-size:.8rem}
+
+/* months */
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:18px 0 40px}
+.month{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;box-shadow:var(--shadow)}
+.month h3{margin:0 0 8px;font-family:var(--serif);font-size:1.35rem;color:var(--accent)}
+.month h3 small{font-family:var(--sans);font-size:.72rem;color:var(--muted);font-weight:400;margin-left:6px}
+.month p{margin:0 0 8px;font-family:var(--serif);line-height:1.7}
+.month p b{display:block;font-family:var(--sans);font-size:.7rem;font-weight:500;color:var(--muted);letter-spacing:.06em}
+.month.now{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.intro{color:var(--muted);text-align:center;font-size:.9rem;margin:6px auto 0;max-width:560px}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <h1>ሕንቅሕንቅሊተይ</h1>
+    <p class="sub"><b>Riddles &amp; month sayings</b> · ካብ ጥንታዊ ምሳሌ</p>
+    <nav class="nav"><a href="index.html">ምሳሌታት · Proverbs</a><a href="riddles.html" id="navR">ሕንቅሕንቅሊተይ · Riddles (154)</a><a href="riddles.html#months" id="navM">ወርሓት · Months</a></nav>
+  </header>
+
+  <!-- RIDDLES -->
+  <section id="paneR">
+    <section class="hero" aria-live="polite">
+      <div class="row"><span class="tag">ሕንቅሕንቅሊተይ… · Guess the answer</span><span class="meta" id="gNum"></span></div>
+      <blockquote id="gQ"></blockquote>
+      <div class="answer" id="gA"></div>
+      <div class="row">
+        <button class="btn primary" id="gShow">መልሲ ርአ · Show answer</button>
+        <button class="btn" id="gGot" hidden>✓ ረኺበዮ · Got it</button>
+        <button class="btn" id="gNext">↻ ካልእ · Next</button>
+        <span class="meta score" id="gScore"></span>
+      </div>
+    </section>
+
+    <div class="controls">
+      <input class="search" id="q" type="search" placeholder="ድለ… (Search riddles or answers)" autocomplete="off" enterkeyhint="search">
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="showAll" aria-pressed="false">መልሲ ኩሉ ኣርኢ · Show all answers</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <ol id="list"></ol>
+  </section>
+
+  <!-- MONTHS -->
+  <section id="paneM" hidden>
+    <p class="intro">Two traditional sayings for each of the 13 months of the Ge'ez calendar: <b>ሐተላ</b> and <b>ኵነታት</b> (what each month brings). The current month is highlighted.</p>
+    <div class="months" id="months"></div>
+  </section>
+
+  <footer>
+    <p>ካብ መጽሓፍ «ጥንታዊ ምሳሌ (ብትግርኛ)» — ብሊቀ መዘምራን ሞገስ ዕቁበጊዮርጊስ ዝተጻሕፈ።</p>
+    <p>Riddles and answers are numbered as in the book's own answer key (መልሲ ናይ ሕንቅሕንቅሊተይ).</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="extras.js"></script>
+<script>
+(() => {
+  const R = window.RIDDLES, M = window.MONTHS, $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm = s => s.replace(/[፡፣፤።፥?'’()\-–—!]/g,' ').replace(/\s+/g,' ').trim();
+  const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}} };
+
+  /* ---------- tabs (hash-addressable) ---------- */
+  function tab(which){
+    const months = which === 'months';
+    $('paneR').hidden = months; $('paneM').hidden = !months;
+    [[$('navR'), !months], [$('navM'), months]].forEach(([a, on]) => on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+    window.scrollTo(0, 0);
+  }
+  $('navR').href = '#riddles'; $('navM').href = '#months';
+  window.addEventListener('hashchange', () => tab(location.hash.slice(1)));
+  tab(location.hash.slice(1));
+
+  /* ---------- guessing game ---------- */
+  let score = store.get('tr_score', {seen:0, got:0}), cur, revealed;
+  function deal(){
+    let r; do { r = R[Math.floor(Math.random()*R.length)] } while (R.length > 1 && r === cur);
+    cur = r; revealed = false;
+    const q = $('gQ'); q.classList.remove('fade'); void q.offsetWidth; q.classList.add('fade');
+    q.innerHTML = r.q.map(l => `<span>${esc(l)}</span>`).join('');
+    $('gNum').textContent = '№ ' + r.n;
+    $('gA').innerHTML = '';
+    $('gShow').hidden = false; $('gGot').hidden = true;
+  }
+  function showScore(){ $('gScore').textContent = score.seen ? `${score.got} / ${score.seen}` : ''; }
+  $('gShow').onclick = () => {
+    if (revealed) return; revealed = true;
+    $('gA').innerHTML = `<span class="q">መልሲ · Answer</span>${esc(cur.a)}`;
+    $('gShow').hidden = true; $('gGot').hidden = false;
+    score.seen++; store.set('tr_score', score); showScore();
+  };
+  $('gGot').onclick = () => { score.got++; store.set('tr_score', score); showScore(); toast('ጽቡቕ! · Nice'); deal(); };
+  $('gNext').onclick = deal;
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input') || $('paneR').hidden) return;
+    if (e.key === 'Enter') { e.preventDefault(); revealed ? deal() : $('gShow').click(); }
+    if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); deal(); }
+    if (e.key === '/') { e.preventDefault(); $('q').focus(); }
+  });
+
+  /* ---------- riddle list ---------- */
+  let showAll = false, query = '';
+  const open = new Set();
+  R.forEach(r => r._n = norm(r.q.join(' ') + ' ' + r.a));
+  function render(){
+    const items = R.filter(r => !query || r._n.includes(query));
+    $('count').textContent = items.length === R.length ? '' : `${items.length} ተረኺቡ`;
+    $('list').innerHTML = items.length ? items.map(r => {
+      const vis = showAll || open.has(r.n) || (query && norm(r.a).includes(query));
+      return `<li class="rd" data-n="${r.n}"><span class="n">${r.n}</span>
+        <div class="t">${r.q.map(l => `<span>${esc(l)}</span>`).join('')}</div>
+        ${vis ? '' : '<button class="reveal">መልሲ</button>'}
+        ${vis ? `<div class="ans"><span class="hint">መልሲ · Answer</span>${esc(r.a)}</div>` : ''}</li>`;
+    }).join('') : '<div class="empty">ዝተረኽበ የለን · Nothing found</div>';
+  }
+  $('list').onclick = e => {
+    const li = e.target.closest('li'); if (!li) return;
+    const n = +li.dataset.n; open.has(n) ? open.delete(n) : open.add(n); render();
+  };
+  $('showAll').onclick = () => {
+    showAll = !showAll; open.clear();
+    $('showAll').setAttribute('aria-pressed', showAll); $('showAll').classList.toggle('on', showAll);
+    $('showAll').textContent = showAll ? 'መልሲ ሕባእ · Hide answers' : 'መልሲ ኩሉ ኣርኢ · Show all answers';
+    render();
+  };
+  let t; $('q').oninput = e => { clearTimeout(t); t = setTimeout(() => { query = norm(e.target.value); render(); }, 120); };
+
+  /* ---------- months ---------- */
+  // Rough current Ge'ez month: Meskerem starts ~Sep 11; each month 30 days; Pagume ~Sep 6–10.
+  function gezMonth(d = new Date()){
+    let start = new Date(d.getFullYear(), 8, 11);
+    if (d < start) start = new Date(d.getFullYear() - 1, 8, 11);
+    const days = Math.floor((d - start) / 864e5);
+    return Math.min(12, Math.floor(days / 30));
+  }
+  const nowM = gezMonth();
+  $('months').innerHTML = M.map((m, i) => `
+    <article class="month${i === nowM ? ' now' : ''}">
+      <h3>${esc(m.m)}${i === nowM ? '<small>ሕጂ · now</small>' : ''}</h3>
+      <p><b>ሐተላ</b>${esc(m.hatela)}</p>
+      <p><b>ኵነታት</b>${esc(m.kunetat)}</p>
+    </article>`).join('');
+
+  let tt; function toast(m){ const el=$('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),1200); }
+
+  deal(); showScore(); render();
+})();
+</script>
+</body>
+</html>
