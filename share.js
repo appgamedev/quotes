@@ -9,6 +9,7 @@
   const W = 1080, H = 1350;
 
   function wrap(ctx, text, maxW){
+    if (!text.trim()) return [''];          // blank paragraph = small gap
     const out = []; let line = '';
     for (const w of text.split(/\s+/).filter(Boolean)) {
       const t = line ? line + ' ' + w : w;
@@ -61,12 +62,16 @@
     if (slide.page) { ctx.fillStyle = D.muted; ctx.font = '300 26px "Menbere", sans-serif'; ctx.fillText(slide.page, X, 160); }
 
     // measure body (largest bold size that fits) and subtitle
-    const big = fit(ctx, `700 ${'{s}'}`, slide.body, maxW, 640, 112, 44, BODY);
-    let sub = null;
-    if (slide.sub) sub = fit(ctx, `italic 300 ${'{s}'}`, slide.sub, maxW, 260, 38, 24, BODY);
-    const gap = 60, ruleGap = 70;
-    const blockH = ruleGap + big.lines.length * big.lh + (sub ? gap + sub.lines.length * sub.lh : 0);
-    let y = Math.max(300, (H - blockH) / 2 - 20);
+    // keep the whole block between the logo (top 250) and the footer (H - 190): shrink until it fits
+    const gap = 60, ruleGap = 70, TOP = 250, BOTTOM = H - 190;
+    let big, sub = null, blockH, maxBig = 112, maxSub = 38;
+    do {
+      big = fit(ctx, `700 ${'{s}'}`, slide.body, maxW, 640, maxBig, 40, BODY);
+      if (slide.sub) sub = fit(ctx, `italic 300 ${'{s}'}`, slide.sub, maxW, 300, maxSub, 22, BODY);
+      blockH = ruleGap + big.lines.length * big.lh + (sub ? gap + sub.lines.length * sub.lh : 0);
+      maxBig -= 6; maxSub = Math.max(24, maxSub - 2);
+    } while (blockH > BOTTOM - TOP && maxBig >= 40);
+    let y = Math.min(Math.max(300, (H - blockH) / 2 - 20), Math.max(TOP, BOTTOM - blockH));
 
     ctx.fillStyle = D.gold; ctx.fillRect(X, y, 72, 4);
     y += ruleGap;
@@ -100,21 +105,22 @@
   .sh-ig{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)!important;border:0!important;color:#fff!important}`;
   document.head.appendChild(st);
 
+  const showEn = () => !document.documentElement.classList.contains('no-en');
   function build(p, opts){
     const num = p.id || p.n;
     if (opts.answer) {   // riddle → two-picture carousel
       return {
         slides: [
-          { label: 'ሕንቅሕንቅሊተይ', body: p.lines, sub: ['መልሲ ንምርኣይ ኣንሸራትቱ →', 'Swipe for the answer'], page: '1 / 2', num },
-          { label: 'ሕንቅሕንቅሊተይ · መልሲ', body: [opts.answer], sub: p.lines, page: '2 / 2', num }
+          { label: 'ሕንቅሕንቅሊተይ', body: p.lines, sub: [...(p.en && showEn() ? [p.en, ''] : []), 'መልሲ ንምርኣይ ኣንሸራትቱ →  Swipe for the answer'], page: '1 / 2', num },
+          { label: 'ሕንቅሕንቅሊተይ · መልሲ', body: [opts.answer], sub: [...(opts.answerEn && showEn() ? [opts.answerEn, ''] : []), '— ' + p.lines.join(' ')], page: '2 / 2', num }
         ],
-        caption: `ሕንቅሕንቅሊተይ… 🤔\n${p.lines.join('\n')}\n\nመልሲ ንምርኣይ ኣንሸራትቱ ➡️ Swipe for the answer\n\n— ጥንታዊ ምሳሌ\n${HANDLE}\n${TAGS} #riddles #ሕንቅሕንቅሊተይ`,
+        caption: `ሕንቅሕንቅሊተይ… 🤔\n${p.lines.join('\n')}${p.en ? '\n' + p.en : ''}\n\nመልሲ ንምርኣይ ኣንሸራትቱ ➡️ Swipe for the answer\n\n— ጥንታዊ ምሳሌ\n${HANDLE}\n${TAGS} #riddles #ሕንቅሕንቅሊተይ`,
         name: i => `tigrinya-riddle-${num}-${i ? 'answer' : 'riddle'}.png`
       };
     }
     return {
-      slides: [{ label: opts.label || 'ጥንታዊ ምሳሌ', body: p.lines, num }],
-      caption: `${p.lines.join('\n')}\n\n— ጥንታዊ ምሳሌ\n${HANDLE}\n${TAGS}`,
+      slides: [{ label: opts.label || 'ጥንታዊ ምሳሌ', body: p.lines, sub: p.en && showEn() ? [p.en] : null, num }],
+      caption: `${p.lines.join('\n')}${p.en ? '\n' + p.en : ''}\n\n— ጥንታዊ ምሳሌ\n${HANDLE}\n${TAGS}`,
       name: () => `tigrinya-proverb-${num}.png`
     };
   }

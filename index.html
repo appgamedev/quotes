@@ -38,7 +38,7 @@
   </section>
 
   <div class="controls">
-    <input class="search" id="q" type="search" placeholder="ድለ… (Search, e.g. ሀብታም, ድኻ, ከልቢ)" autocomplete="off" enterkeyhint="search">
+    <input class="search" id="q" type="search" placeholder="ድለ… (Search in Tigrinya or English, e.g. ሀብታም, dog)" autocomplete="off" enterkeyhint="search">
     <div class="chips" id="chips" role="toolbar" aria-label="Filter by letter"></div>
     <div class="count" id="count"></div>
   </div>
@@ -71,7 +71,8 @@
   const text = p => p.lines.join(' ');
   // normalise Ethiopic punctuation and spacing for search
   const norm = s => s.replace(/[፡፣፤።፥፦?'’‘()\-–—,.]/g, ' ').replace(/\s+/g, ' ').trim();
-  ALL.forEach(p => p._n = norm(text(p)));
+  const idx = p => norm(text(p) + ' ' + (p.en || '')).toLowerCase();
+  ALL.forEach(p => p._n = idx(p));
 
   $('total').textContent = ALL.length.toLocaleString();
 
@@ -83,7 +84,7 @@
     hero = p;
     const bq = $('heroText');
     bq.classList.remove('fade'); void bq.offsetWidth; bq.classList.add('fade');
-    bq.innerHTML = p.lines.map(l => `<span>${esc(l)}</span>`).join('');
+    bq.innerHTML = p.lines.map(l => `<span>${esc(l)}</span>`).join('') + (p.en ? `<span class="en">${esc(p.en)}</span>` : '');
     $('heroTag').textContent = tag;
     $('heroMeta').textContent = '№ ' + p.id;
     syncHeroFav();
@@ -121,7 +122,7 @@
     [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', c === b));
     apply();
   };
-  let t; $('q').oninput = e => { clearTimeout(t); t = setTimeout(() => { query = norm(e.target.value); apply(); }, 120); };
+  let t; $('q').oninput = e => { clearTimeout(t); t = setTimeout(() => { query = norm(e.target.value).toLowerCase(); apply(); }, 120); };
 
   /* ---------- list (incremental render) ---------- */
   const PAGE = 80; let shown = 0;
@@ -142,7 +143,7 @@
     // highlight each query word loosely
     let out = esc(s);
     query.split(' ').filter(Boolean).forEach(w => {
-      out = out.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'g'), m => `<mark>${m}</mark>`);
+      out = out.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi'), m => `<mark>${m}</mark>`);
     });
     return out;
   }
@@ -154,7 +155,7 @@
       if (window.EDIT?.isFixed('proverbs', p.id)) li.classList.add('fixed');
       li.dataset.id = p.id;
       li.innerHTML = `<span class="n">${p.id}</span>
-        <div class="t">${p.lines.map(l => `<span>${hl(l)}</span>`).join('')}</div>
+        <div class="t">${p.lines.map(l => `<span>${hl(l)}</span>`).join('')}${p.en ? `<span class="en">${hl(p.en)}</span>` : ''}</div>
         <div class="act">
           <button class="ic fav${favs.has(p.id)?' on':''}" aria-label="Favourite" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?'♥':'♡'}</button>
           <button class="ic copy" aria-label="Copy">⧉</button>
@@ -209,9 +210,9 @@
     $('heroEdit').onclick = () => window.EDIT.open('proverbs', hero.id);
     window.EDIT.onChange = (kind, id) => {
       const p = byId.get(+id); if (!p) return;
-      p._n = norm(text(p));
+      p._n = idx(p);
       document.querySelectorAll(`li[data-id="${p.id}"]`).forEach(li => {
-        li.querySelector('.t').innerHTML = p.lines.map(l => `<span>${hl(l)}</span>`).join('');
+        li.querySelector('.t').innerHTML = p.lines.map(l => `<span>${hl(l)}</span>`).join('') + (p.en ? `<span class="en">${hl(p.en)}</span>` : '');
         li.classList.toggle('fixed', window.EDIT.isFixed('proverbs', p.id));
       });
       if (hero.id === p.id) showHero(p, $('heroTag').textContent);

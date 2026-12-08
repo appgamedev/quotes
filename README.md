@@ -5,6 +5,7 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 
 ## Features
 
+- **English translations** in small type under every proverb, riddle, answer and month saying, with an **English** switch to hide them. Search works in English too
 - **Proverb of the day**, which changes daily, plus an "Another" button (or press <kbd>Space</kbd>)
 - **Browse by letter**: ሀ, ለ, ሐ, መ … following the book's alphabetical order
 - **Longer sayings** (ነዊሕ ምሳሌታት) in their own section
@@ -21,7 +22,7 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 Open the site with `?edit` at the end of the address (for example `https://appgamedev.github.io/quotes/?edit`).
 That turns on edit mode in your browser only. Visitors never see it.
 
-1. Tap **✎** next to any proverb or riddle (or **✎ Fix** on the big card), correct the text and tap **Save**. The fix shows straight away and is kept in your browser.
+1. Tap **✎** next to any proverb or riddle (or **✎ Fix** on the big card), correct the text or the English translation and tap **Save**. The fix shows straight away and is kept in your browser.
 2. When you're ready, tap **⇪ Publish to GitHub**. The first time, it asks for a GitHub token: create a
    [fine-grained token](https://github.com/settings/personal-access-tokens/new) with access to only the `quotes`
    repository and **Contents: Read and write** permission. The token is stored only in that browser (🔑 to change or remove it).
@@ -54,6 +55,10 @@ The site will then be at `https://appgamedev.github.io/quotes/`.
 | `proverbs.js` | Proverb data loaded by the app |
 | `data/proverbs.json` | The same data as plain JSON: `id`, `lines`, `letter`, `long`, `scan` (the scan page it came from) |
 | `tools/` | The Python scripts used to extract the text from the scanned PDF |
+
+## About the translations
+
+The book has no translations. The English lines were written for this site, and they are fairly literal so the imagery comes through. Proverbs are idiomatic and some of the scanned text has OCR errors, so a few translations are rough guesses, marked *(text unclear in the scan)* where the Tigrinya couldn't be read. Fix them in edit mode. The source files are in `tools/translations/`.
 
 ## About the text
 

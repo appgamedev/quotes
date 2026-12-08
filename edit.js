@@ -22,14 +22,21 @@
   const PROV = window.PROVERBS ? new Map(window.PROVERBS.map(p => [String(p.id), p])) : null;
   const RIDD = window.RIDDLES ? new Map(window.RIDDLES.map(r => [String(r.n), r])) : null;
   const ORIG = { proverbs: {}, riddles: {} };
-  PROV?.forEach((p, id) => ORIG.proverbs[id] = { lines: [...p.lines] });
-  RIDD?.forEach((r, n) => ORIG.riddles[n] = { q: [...r.q], a: r.a });
+  PROV?.forEach((p, id) => ORIG.proverbs[id] = { lines: [...p.lines], en: p.en || '' });
+  RIDD?.forEach((r, n) => ORIG.riddles[n] = { q: [...r.q], a: r.a, qe: r.qe || '', ae: r.ae || '' });
+  // a fix is an object; older proverb fixes were a plain array of lines
+  const norm1 = (kind, f) => !f ? null : (kind === 'proverbs' && Array.isArray(f) ? { lines: f } : f);
+  function same(kind, v, o){
+    v = norm1(kind, v); if (!o) return false;
+    if (kind === 'proverbs') return v.lines.join('\n') === o.lines.join('\n') && (v.en ?? o.en) === o.en;
+    return v.q.join('\n') === o.q.join('\n') && v.a === o.a && (v.qe ?? o.qe) === o.qe && (v.ae ?? o.ae) === o.ae;
+  }
 
-  function effective(kind, id){ return (on && local[kind][id]) || published[kind][id] || null; }
+  function effective(kind, id){ return norm1(kind, (on && local[kind][id]) || published[kind][id] || null); }
   function applyOne(kind, id){
-    const fix = effective(kind, id), o = ORIG[kind][id];
-    if (kind === 'proverbs' && PROV?.has(id)) PROV.get(id).lines = fix ? [...fix] : [...o.lines];
-    if (kind === 'riddles' && RIDD?.has(id)) { const r = RIDD.get(id); r.q = fix ? [...fix.q] : [...o.q]; r.a = fix ? fix.a : o.a; }
+    const f = effective(kind, id) || {}, o = ORIG[kind][id]; if (!o) return;
+    if (kind === 'proverbs' && PROV?.has(id)) { const p = PROV.get(id); p.lines = [...(f.lines || o.lines)]; p.en = f.en ?? o.en; }
+    if (kind === 'riddles' && RIDD?.has(id)) { const r = RIDD.get(id); r.q = [...(f.q || o.q)]; r.a = f.a ?? o.a; r.qe = f.qe ?? o.qe; r.ae = f.ae ?? o.ae; }
   }
   for (const kind of ['proverbs', 'riddles']) {
     const ids = new Set([...Object.keys(published[kind]), ...(on ? Object.keys(local[kind]) : [])]);
@@ -64,6 +71,7 @@
   .ed-box input[type=password]{font-family:monospace;font-size:.9rem}
   .ed-box .orig{font-family:var(--serif);font-size:.9rem;color:var(--muted);background:var(--bg);border-radius:8px;padding:6px 10px;white-space:pre-wrap}
   .ed-box .row{margin-top:14px;justify-content:flex-end}
+  .ed-box .en-in{font-family:var(--sans);font-size:1rem;font-style:italic}
   .ed-box .err{color:#c0392b}`;
   document.head.appendChild(st);
 
@@ -107,37 +115,40 @@
     const curText = (isP ? cur.lines : cur.q).join('\n');
     const origText = (isP ? o.lines : o.q).join('\n');
     const changed = !!effective(kind, id);
+    const field = (label, key, val, ta) => `<label>${label}</label>` + (ta
+      ? `<textarea rows="${Math.max(2, String(val).split('\n').length + 1)}" data-f="${key}" ${key === 'text' || key === 'ans' ? 'lang="ti"' : 'lang="en" class="en-in"'}>${esc(val)}</textarea>`
+      : `<input data-f="${key}" ${key === 'ans' ? 'lang="ti"' : 'lang="en" class="en-in"'} value="${esc(val)}">`);
     const { ov, close } = modal(`
       <h3>✎ ${isP ? 'Proverb' : 'Riddle'} № ${esc(id)}</h3>
-      <p>Fix the spelling. Put each line of a multi-line ${isP ? 'proverb' : 'riddle'} on its own line.</p>
-      <label>${isP ? 'Proverb' : 'Riddle'}</label>
-      <textarea rows="${Math.max(2, curText.split('\n').length + 1)}" data-f="text" lang="ti">${esc(curText)}</textarea>
-      ${isP ? '' : `<label>Answer · መልሲ</label><input data-f="ans" lang="ti" value="${esc(cur.a)}">`}
-      ${changed ? `<label>Original from the book scan</label><div class="orig">${esc(origText)}${isP ? '' : '\n→ ' + esc(o.a)}</div>` : ''}
+      <p>Fix the spelling or the translation. Put each line of a multi-line ${isP ? 'proverb' : 'riddle'} on its own line.</p>
+      ${field(isP ? 'Proverb' : 'Riddle', 'text', curText, true)}
+      ${field('English translation', 'en', isP ? cur.en || '' : cur.qe || '', true)}
+      ${isP ? '' : field('Answer · መልሲ', 'ans', cur.a) + field('Answer in English', 'ae', cur.ae || '')}
+      ${changed ? `<label>Original</label><div class="orig">${esc(origText)}${isP ? '' : '\n→ ' + esc(o.a)}\n${esc(isP ? o.en : o.qe)}${isP ? '' : '\n→ ' + esc(o.ae)}</div>` : ''}
       <div class="row">
         ${changed ? '<button class="btn" data-a="revert">↺ Undo fix</button>' : ''}
         <button class="btn" data-x>Cancel</button>
         <button class="btn primary" data-a="save">Save</button>
       </div>`);
     const ta = ov.querySelector('[data-f=text]'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    const val = k => ov.querySelector(`[data-f=${k}]`)?.value.replace(/\s+/g, ' ').trim() ?? '';
     ov.querySelector('.ed-box').addEventListener('click', e => {
       const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
       if (a === 'save') {
         const lines = ta.value.split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
         if (!lines.length) { ta.focus(); return; }
-        const ans = isP ? null : ov.querySelector('[data-f=ans]').value.trim();
-        const same = lines.join('\n') === origText && (isP || ans === o.a);
-        if (same) { delete local[kind][id]; if (published[kind][id]) local[kind][id] = isP ? [...o.lines] : { q: [...o.q], a: o.a }; }
-        else local[kind][id] = isP ? lines : { q: lines, a: ans };
+        const v = isP ? { lines, en: val('en') } : { q: lines, a: val('ans'), qe: val('en'), ae: val('ae') };
+        if (same(kind, v, o)) { delete local[kind][id]; if (published[kind][id]) local[kind][id] = structuredClone(o); }
+        else local[kind][id] = v;
         commitLocal(kind, id); close(); toast('Saved. Publish when ready');
       }
       if (a === 'revert') {
         delete local[kind][id];
-        if (published[kind][id]) local[kind][id] = isP ? [...o.lines] : { q: [...o.q], a: o.a };  // un-publish on next publish
+        if (published[kind][id]) local[kind][id] = structuredClone(o);  // un-publish on next publish
         commitLocal(kind, id); close(); toast('Back to the original');
       }
     });
-    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ov.querySelector('[data-a=save]').click(); });
+    ov.querySelectorAll('textarea').forEach(t => t.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ov.querySelector('[data-a=save]').click(); }));
   }
   function commitLocal(kind, id){ set(LS_EDITS, local); applyOne(kind, id); drawBar(); EDIT.onChange?.(kind, id); }
 
@@ -146,7 +157,7 @@
     const out = { proverbs: { ...published.proverbs }, riddles: { ...published.riddles } };
     for (const kind of ['proverbs', 'riddles']) for (const [id, v] of Object.entries(local[kind])) {
       const o = ORIG[kind][id];   // undefined when that data isn't loaded on this page
-      const isOrig = !!o && (kind === 'proverbs' ? v.join('\n') === o.lines.join('\n') : v.q.join('\n') === o.q.join('\n') && v.a === o.a);
+      const isOrig = same(kind, v, o);
       if (isOrig) delete out[kind][id]; else out[kind][id] = v;
     }
     const sortObj = m => Object.fromEntries(Object.entries(m).sort((a, b) => +a[0] - +b[0]));
