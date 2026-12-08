@@ -61,6 +61,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
         <button class="btn primary" id="gShow">መልሲ ርአ · Show answer</button>
         <button class="btn" id="gGot" hidden>✓ ረኺበዮ · Got it</button>
         <button class="btn" id="gNext">↻ ካልእ · Next</button>
+        <button class="btn" id="gShare">⇪ ኣካፍል</button>
         <span class="meta score" id="gScore"></span>
       </div>
     </section>
@@ -89,6 +90,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
 <div class="toast" id="toast"></div>
 
 <script src="extras.js"></script>
+<script src="share.js"></script>
 <script>
 (() => {
   const R = window.RIDDLES, M = window.MONTHS, $ = id => document.getElementById(id);
@@ -127,6 +129,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
   };
   $('gGot').onclick = () => { score.got++; store.set('tr_score', score); showScore(); toast('ጽቡቕ! · Nice'); deal(); };
   $('gNext').onclick = deal;
+  $('gShare').onclick = () => window.shareProverb({lines: cur.q, n: cur.n}, {label: 'ሕንቅሕንቅሊተይ · GUESS THE RIDDLE'});
   document.addEventListener('keydown', e => {
     if (e.target.matches('input') || $('paneR').hidden) return;
     if (e.key === 'Enter') { e.preventDefault(); revealed ? deal() : $('gShow').click(); }
@@ -177,6 +180,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
       <p><b>ኵነታት</b>${esc(m.kunetat)}</p>
     </article>`).join('');
 
+  window.toast = m => toast(m);
   let tt; function toast(m){ const el=$('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),1200); }
 
   deal(); showScore(); render();

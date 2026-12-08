@@ -9,7 +9,8 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 - **Browse by letter**: ሀ, ለ, ሐ, መ … following the book's alphabetical order
 - **Longer sayings** (ነዊሕ ምሳሌታት) in their own section
 - **Search** across all proverbs (press <kbd>/</kbd>), with matches highlighted
-- **Favourites** saved in your browser, plus copy and share
+- **Favourites** saved in your browser, plus copy
+- **Share as a picture**: makes a 1080×1350 Instagram-ready image of the proverb or riddle tagged `@tigrinyaproverbs`. On phones it opens the share sheet, so you can pick Instagram; on computers it downloads the image. The caption with the tag and hashtags is copied to the clipboard, ready to paste.
 - **Riddles page** (`riddles.html`): all 154 riddles (ሕንቅሕንቅሊተይ) with the book's answers, a guess-the-answer game with a score, tap-to-reveal answers and search
 - **Months** (`riddles.html#months`): the two sets of sayings for the 13 Ge'ez months, with the current month highlighted
 - Ge'ez fonts from [legally-free-geez-fonts](https://github.com/geezorg/legally-free-geez-fonts): **Brana** for proverbs by default, **Agbalumo** for headings and **Menbere** for the interface. A font picker lets readers switch the proverb font to Abyssinica SIL, Waldba Yebse, Ethiopic LeTewahedo, Menbere or Agbalumo.
@@ -31,6 +32,7 @@ The site will then be at `https://appgamedev.github.io/quotes/`.
 | `style.css` | Styles shared by both pages |
 | `extras.js` | Riddles with answers, and month sayings |
 | `fonts.js` | Font picker |
+| `share.js` | Builds the share picture and handles sharing |
 | `fonts/` | Font files and their SIL Open Font License texts. Fonts with Reserved Font Names are included unmodified; Menbere and Agbalumo are subset to the characters the site uses. |
 | `proverbs.js` | Proverb data loaded by the app |
 | `data/proverbs.json` | The same data as plain JSON: `id`, `lines`, `letter`, `long`, `scan` (the scan page it came from) |

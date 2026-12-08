@@ -28,7 +28,7 @@
     <div class="row">
       <button class="btn primary" id="nextBtn" title="Space">↻ ካልእ · Another</button>
       <button class="btn" id="heroFav" aria-pressed="false">♡ ዝፈትዎ</button>
-      <button class="btn" id="heroShare">⇪ ኣካፍል</button>
+      <button class="btn" id="heroShare">⇪ ኣካፍል · Share</button>
       <span class="meta" id="heroMeta"></span>
     </div>
   </section>
@@ -51,6 +51,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="proverbs.js"></script>
+<script src="share.js"></script>
 <script>
 (() => {
   const ALL = window.PROVERBS || [];
@@ -94,7 +95,7 @@
   }
   $('nextBtn').onclick = another;
   $('heroFav').onclick = () => { toggleFav(hero.id); };
-  $('heroShare').onclick = () => share(hero);
+  $('heroShare').onclick = () => window.shareProverb(hero);
 
   /* ---------- filters ---------- */
   const counts = {};
@@ -150,6 +151,7 @@
         <div class="act">
           <button class="ic fav${favs.has(p.id)?' on':''}" aria-label="Favourite" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?'♥':'♡'}</button>
           <button class="ic copy" aria-label="Copy">⧉</button>
+          <button class="ic share" aria-label="Share as picture">⇪</button>
         </div>`;
       frag.appendChild(li);
     });
@@ -163,6 +165,7 @@
     const id = +li.dataset.id;
     if (e.target.closest('.fav')) toggleFav(id);
     else if (e.target.closest('.copy')) copy(byId.get(id));
+    else if (e.target.closest('.share')) window.shareProverb(byId.get(id));
     else { showHero(byId.get(id), 'ምሳሌ · Proverb'); window.scrollTo({top:0, behavior:'smooth'}); }
   };
 
@@ -181,11 +184,7 @@
     try { await navigator.clipboard.writeText(p.lines.join('\n')); toast('ተቐዲሑ · Copied'); }
     catch { toast('Copy not available'); }
   }
-  async function share(p){
-    const body = p.lines.join('\n') + '\n— ጥንታዊ ምሳሌ';
-    if (navigator.share) { try { await navigator.share({text: body}); } catch {} }
-    else copy(p);
-  }
+  window.toast = m => toast(m);
   let tt; function toast(m){ const el=$('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),1400); }
   function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
