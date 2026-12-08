@@ -7,10 +7,10 @@
 <meta name="description" content="Nearly 2,900 old Tigrinya proverbs (ጥንታዊ ምሳሌ ብትግርኛ) — a proverb of the day, browse by letter, search and save favourites.">
 <meta name="theme-color" content="#f4ead8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17120d" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Brana-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Menbere-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="fonts.js"></script>
 </head>
 <body>
 <div class="band" aria-hidden="true"></div>
@@ -19,6 +19,7 @@
     <h1>ጥንታዊ ምሳሌ</h1>
     <p class="sub"><b>Old Tigrinya Proverbs</b> · <span id="total"></span> ምሳሌታት</p>
     <nav class="nav"><a href="index.html" aria-current="page">ምሳሌታት · Proverbs</a><a href="riddles.html">ሕንቅሕንቅሊተይ · Riddles</a><a href="riddles.html#months">ወርሓት · Months</a></nav>
+    <label class="fontpick">ፊደል · Font <select id="fontSel" aria-label="Proverb font"></select></label>
   </header>
 
   <section class="hero" aria-live="polite">

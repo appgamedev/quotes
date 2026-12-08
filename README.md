@@ -12,7 +12,8 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 - **Favourites** saved in your browser, plus copy and share
 - **Riddles page** (`riddles.html`): all 154 riddles (ሕንቅሕንቅሊተይ) with the book's answers, a guess-the-answer game with a score, tap-to-reveal answers and search
 - **Months** (`riddles.html#months`): the two sets of sayings for the 13 Ge'ez months, with the current month highlighted
-- Works on phones, has a dark mode, and runs offline once loaded (the only outside request is the Noto Ethiopic web font)
+- Ge'ez fonts from [legally-free-geez-fonts](https://github.com/geezorg/legally-free-geez-fonts): **Brana** for proverbs by default, **Agbalumo** for headings and **Menbere** for the interface. A font picker lets readers switch the proverb font to Abyssinica SIL, Waldba Yebse, Ethiopic LeTewahedo, Menbere or Agbalumo.
+- Works on phones, has a dark mode, and needs nothing from outside the repo: all fonts are self-hosted
 
 ## Run it
 
@@ -29,6 +30,8 @@ The site will then be at `https://appgamedev.github.io/quotes/`.
 | `riddles.html` | Riddles and month sayings page |
 | `style.css` | Styles shared by both pages |
 | `extras.js` | Riddles with answers, and month sayings |
+| `fonts.js` | Font picker |
+| `fonts/` | Font files and their SIL Open Font License texts. Fonts with Reserved Font Names are included unmodified; Menbere and Agbalumo are subset to the characters the site uses. |
 | `proverbs.js` | Proverb data loaded by the app |
 | `data/proverbs.json` | The same data as plain JSON: `id`, `lines`, `letter`, `long`, `scan` (the scan page it came from) |
 | `tools/` | The Python scripts used to extract the text from the scanned PDF |
