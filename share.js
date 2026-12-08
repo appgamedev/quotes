@@ -34,15 +34,12 @@
   const D = { bg:'#1e1c2f', ink:'#f3ead9', soft:'#b9b2c8', muted:'#8d87a0', gold:'#d8b878' };
   const BODY = '"Menbere", "Noto Sans Ethiopic", sans-serif';
 
-  // Logo: ም (for ምሳሌ) inside a ring of diamonds, echoing the site's woven tibeb border.
-  function logo(ctx, x, y, r){
-    ctx.save(); ctx.translate(x, y); ctx.fillStyle = D.gold;
-    for (let i = 0; i < 16; i++) {
-      const a = i * Math.PI / 8, s = r * (i % 2 ? .07 : .12), px = Math.cos(a) * r, py = Math.sin(a) * r;
-      ctx.beginPath(); ctx.moveTo(px, py - s); ctx.lineTo(px + s, py); ctx.lineTo(px, py + s); ctx.lineTo(px - s, py); ctx.closePath(); ctx.fill();
-    }
-    ctx.font = `${r * 1.1}px "Brana", serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('ም', 0, r * .06);
+  // Logo: a daero (sycamore) shade tree, where elders gather to share proverbs, inside a ring
+  // of diamonds echoing the woven tibeb border. Same shapes as logo.svg (100×100 box).
+  const LOGO = ["M94.00 44.70 L99.30 50.00 L94.00 55.30 L88.70 50.00 Z", "M90.65 63.74 L93.75 66.84 L90.65 69.94 L87.55 66.84 Z", "M81.11 75.81 L86.41 81.11 L81.11 86.41 L75.81 81.11 Z", "M66.84 87.55 L69.94 90.65 L66.84 93.75 L63.74 90.65 Z", "M50.00 88.70 L55.30 94.00 L50.00 99.30 L44.70 94.00 Z", "M33.16 87.55 L36.26 90.65 L33.16 93.75 L30.06 90.65 Z", "M18.89 75.81 L24.19 81.11 L18.89 86.41 L13.59 81.11 Z", "M9.35 63.74 L12.45 66.84 L9.35 69.94 L6.25 66.84 Z", "M6.00 44.70 L11.30 50.00 L6.00 55.30 L0.70 50.00 Z", "M9.35 30.06 L12.45 33.16 L9.35 36.26 L6.25 33.16 Z", "M18.89 13.59 L24.19 18.89 L18.89 24.19 L13.59 18.89 Z", "M33.16 6.25 L36.26 9.35 L33.16 12.45 L30.06 9.35 Z", "M50.00 0.70 L55.30 6.00 L50.00 11.30 L44.70 6.00 Z", "M66.84 6.25 L69.94 9.35 L66.84 12.45 L63.74 9.35 Z", "M81.11 13.59 L86.41 18.89 L81.11 24.19 L75.81 18.89 Z", "M90.65 30.06 L93.75 33.16 L90.65 36.26 L87.55 33.16 Z", "M78 37 A28 10 0 1 0 22 37 A28 10 0 1 0 78 37 Z", "M44 41 A12 7 0 1 0 20 41 A12 7 0 1 0 44 41 Z", "M80 41 A12 7 0 1 0 56 41 A12 7 0 1 0 80 41 Z", "M67 30 A17 7.5 0 1 0 33 30 A17 7.5 0 1 0 67 30 Z", "M50 33 A11 6 0 1 0 28 33 A11 6 0 1 0 50 33 Z", "M72 33 A11 6 0 1 0 50 33 A11 6 0 1 0 72 33 Z", "M47.6 46 C48 52 48 58 46.5 64 L44 67 L56 67 L53.5 64 C52 58 52 52 52.4 46 Z", "M49 54 C45 51 41 49 37.5 46 L39 44.6 C42 47 45.5 49.5 49.4 51.5 Z", "M51 52 C55 49 59 47 62.5 44 L61 42.6 C58 45 54.5 47.5 50.6 49.5 Z", "M33 67.6 H67 V69.6 H33 Z"];
+  function logo(ctx, x, y, size){
+    ctx.save(); ctx.translate(x - size / 2, y - size / 2); ctx.scale(size / 100, size / 100);
+    ctx.fillStyle = D.gold; for (const d of LOGO) ctx.fill(new Path2D(d));
     ctx.restore();
   }
 
@@ -51,14 +48,13 @@
     const all = [...slide.body, ...(slide.sub || []), slide.label].join(' ');
     await Promise.all([
       document.fonts.load('700 80px "Menbere"', all),
-      document.fonts.load('60px "Brana"', 'ም'),
       document.fonts.load('italic 300 34px "Menbere"', all + HANDLE + '№0123456789/→')
     ]).catch(() => {});
 
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d');
     ctx.fillStyle = D.bg; ctx.fillRect(0, 0, W, H);
-    logo(ctx, W - 132, 160, 56);
+    logo(ctx, W - 140, 168, 140);
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
 
     const X = 96, maxW = W - X * 2;
