@@ -839,7 +839,7 @@
  {
   "id": 84,
   "lines": [
-   "ሐቂ ንደቂ፡ ዐሐይ ንደርቂ። ሐቂ ናይ ዘለዓለም ስንቂ"
+   "ሐቂ ንደቂ፡ ፀሐይ ንደርቂ። ሐቂ ናይ ዘለዓለም ስንቂ"
   ],
   "letter": "ሐ",
   "long": false,
@@ -1113,7 +1113,7 @@
  {
   "id": 111,
   "lines": [
-   "ሐደው ውላድ ምስ ዓዐባ፣ ሐደው ላም ምስ ጸባ"
+   "ሐደው ውላድ ምስ ዓፀባ፣ ሐደው ላም ምስ ጸባ"
   ],
   "letter": "ሐ",
   "long": false,
@@ -1194,12 +1194,12 @@
  {
   "id": 119,
   "lines": [
-   "ሑሃን ማይን መታርፍቲ፡ ቃው ንቃው መናብርቲ"
+   "ሑፃን ማይን መታርፍቲ፡ ቃው ንቃው መናብርቲ"
   ],
   "letter": "ሐ",
   "long": false,
   "scan": "09a",
-  "en": "Rest for fire and water; seats for each and every one."
+  "en": "Sand and water are places to rest; each one a seat for the other."
  },
  {
   "id": 120,
@@ -3815,12 +3815,12 @@
  {
   "id": 379,
   "lines": [
-   "ማይን ሑየን መታርፍቲ፣ አበን ውሉድን መጋንሕቲ"
+   "ማይን ሑፃን መታርፍቲ፣ አበን ውሉድን መጋንሕቲ"
   ],
   "letter": "መ",
   "long": false,
   "scan": "15a",
-  "en": "Fire and water are for resting; father and children are for comfort."
+  "en": "Water and sand are places to rest; father and children are a comfort."
  },
  {
   "id": 380,
@@ -4037,7 +4037,7 @@
  {
   "id": 401,
   "lines": [
-   "ምስ ተወቓዕክከ ምንጽርጻር፡ ዝብኢ ምስ ከደ ሐዑር ምሕጻር"
+   "ምስ ተወቓዕክከ ምንጽርጻር፡ ዝብኢ ምስ ከደ ሐፁር ምሕጻር"
   ],
   "letter": "መ",
   "long": false,
@@ -4919,7 +4919,7 @@
  {
   "id": 488,
   "lines": [
-   "መድጎን ዘለዎ በቕሊ ሐዐይ ይሠርር"
+   "መድጎን ዘለዎ በቕሊ ሐፀይ ይሠርር"
   ],
   "letter": "መ",
   "long": false,
@@ -5029,7 +5029,7 @@
  {
   "id": 499,
   "lines": [
-   "ማዕዖኣ ሂባ፣ ዝብኢ ትብላዕ"
+   "ማዕፆኣ ሂባ፣ ዝብኢ ትብላዕ"
   ],
   "letter": "መ",
   "long": false,
@@ -6615,7 +6615,7 @@
  {
   "id": 657,
   "lines": [
-   "ሰነ ከይዘርኡኤ ጥቅምቲ ከይዓዐዱ",
+   "ሰነ ከይዘርኡኤ ጥቅምቲ ከይዓፀዱ",
    "አበይ ይርከብ እኸሊ አብ ዝኸዱ'ንተኸዱ"
   ],
   "letter": "ሰ",
@@ -8728,7 +8728,7 @@
  {
   "id": 866,
   "lines": [
-   "ቤት ምስ ጕልላቱ፣ ሐዑር ምስ መአዝንቱ"
+   "ቤት ምስ ጕልላቱ፣ ሐፁር ምስ መአዝንቱ"
   ],
   "letter": "በ",
   "long": false,
@@ -8961,7 +8961,7 @@
  {
   "id": 889,
   "lines": [
-   "ብሐዐይ ይሙቱ ዝተኸተረ፤ ብስሕለት ዝተመትረ"
+   "ብሐፀይ ይሙቱ ዝተኸተረ፤ ብስሕለት ዝተመትረ"
   ],
   "letter": "በ",
   "long": false,
@@ -9133,12 +9133,12 @@
  {
   "id": 906,
   "lines": [
-   "ብንጉሥ ዝወጸ ናየ፣ ብአፍ ዝወጸ ፋጻ"
+   "ብንጉሥ ዝወጸ ናፀ፣ ብአፍ ዝወጸ ፋጻ"
   ],
   "letter": "በ",
   "long": false,
   "scan": "27a",
-  "en": "What comes from the king is a decree; what comes from the mouth is a joke."
+  "en": "What comes from the king is free; what comes from the mouth is idle talk."
  },
  {
   "id": 907,
@@ -10208,7 +10208,7 @@
  {
   "id": 1012,
   "lines": [
-   "ተመቕለል ዒሉ፥ ንዐሐይ ዕርበት እንታይ ክምቕለለሉ"
+   "ተመቕለል ዒሉ፥ ንፀሐይ ዕርበት እንታይ ክምቕለለሉ"
   ],
   "letter": "ተ",
   "long": false,
@@ -10290,12 +10290,12 @@
  {
   "id": 1020,
   "lines": [
-   "ተማጎዐን አብ ነጋሚ፣ ተሐዐብ አብ ፈሳሲ"
+   "ተማኅፀን አብ ነጋሚ፣ ተሐፀብ አብ ፈሳሲ"
   ],
   "letter": "ተ",
   "long": false,
   "scan": "29b",
-  "en": "Bow to the one who rules; drink where it flows."
+  "en": "Seek refuge with the one who rules; wash where the water flows."
  },
  {
   "id": 1021,
@@ -11500,12 +11500,12 @@
  {
   "id": 1140,
   "lines": [
-   "ናብራ ጽቡቕ'ዩ ምስ ጽድቂ፡ ነየነት ጥዑም'ዩ ምስ ሐቂ"
+   "ናብራ ጽቡቕ'ዩ ምስ ጽድቂ፡ ነፃነት ጥዑም'ዩ ምስ ሐቂ"
   ],
   "letter": "ነ",
   "long": false,
   "scan": "32b",
-  "en": "Life is good with righteousness; trading is sweet with honesty."
+  "en": "Life is good with righteousness; freedom is sweet with truth."
  },
  {
   "id": 1141,
@@ -11680,7 +11680,7 @@
  {
   "id": 1158,
   "lines": [
-   "ናይ ሥጋ መወዳእታ ዓዕሚ፡ ናይ ነገር መወዳእታ ፈጽሚ"
+   "ናይ ሥጋ መወዳእታ ዓፅሚ፡ ናይ ነገር መወዳእታ ፈጽሚ"
   ],
   "letter": "ነ",
   "long": false,
@@ -11740,7 +11740,7 @@
  {
   "id": 1164,
   "lines": [
-   "ናይ ንጉሥ ሞት፣ ናይ ዐሐይ ዕርበት"
+   "ናይ ንጉሥ ሞት፣ ናይ ፀሐይ ዕርበት"
   ],
   "letter": "ነ",
   "long": false,
@@ -13723,7 +13723,7 @@
  {
   "id": 1360,
   "lines": [
-   "ንህቢ ኪዋፈር፣ ሐውር ተመልክት"
+   "ንህቢ ኪዋፈር፣ ሐፁር ተመልክት"
   ],
   "letter": "ነ",
   "long": false,
@@ -15930,7 +15930,7 @@
  {
   "id": 1578,
   "lines": [
-   "አዝጊ ኪገብር፡ ወርጊ ዐሐይ ይገብር"
+   "አዝጊ ኪገብር፡ ወርጊ ፀሐይ ይገብር"
   ],
   "letter": "አ",
   "long": false,
@@ -16423,7 +16423,7 @@
  {
   "id": 1627,
   "lines": [
-   "አወትገኒ ዝበለ አይትሐረድ። ዐሐይ ዝጽሎ አይጋረድ"
+   "አወትገኒ ዝበለ አይትሐረድ። ፀሐይ ዝጽሎ አይጋረድ"
   ],
   "letter": "አ",
   "long": false,
@@ -16695,7 +16695,7 @@
  {
   "id": 1654,
   "lines": [
-   "አንዳ'ንበሳ ዓዕሚ፣ እንዳ ዝብኢ ቀርኒ አይስአኖን"
+   "አንዳ'ንበሳ ዓፅሚ፣ እንዳ ዝብኢ ቀርኒ አይስአኖን"
   ],
   "letter": "አ",
   "long": false,
@@ -17280,7 +17280,7 @@
  {
   "id": 1712,
   "lines": [
-   "ዓዕሚ ዝሰመየ ሥጋ ድራሩ፣ ደም ዝሰመየ ኵናት ድራሩ"
+   "ዓፅሚ ዝሰመየ ሥጋ ድራሩ፣ ደም ዝሰመየ ኵናት ድራሩ"
   ],
   "letter": "ዐ",
   "long": false,
@@ -17290,7 +17290,7 @@
  {
   "id": 1713,
   "lines": [
-   "ዓዕመይ ደኺሙ፣ ሥጋይ ለምሊሙ"
+   "ዓፅመይ ደኺሙ፣ ሥጋይ ለምሊሙ"
   ],
   "letter": "ዐ",
   "long": false,
@@ -17300,7 +17300,7 @@
  {
   "id": 1714,
   "lines": [
-   "ዓዕምኻ አይተቕልል አብ ትሕቲ ቆልቋል አይተጽልል"
+   "ዓፅምኻ አይተቕልል አብ ትሕቲ ቆልቋል አይተጽልል"
   ],
   "letter": "ዐ",
   "long": false,
@@ -17583,7 +17583,7 @@
  {
   "id": 1742,
   "lines": [
-   "እንዳ'ንበሳ ዓዕሚ፣ እንዳ ዝብኢ ቀርኒ አይስአኖን"
+   "እንዳ'ንበሳ ዓፅሚ፣ እንዳ ዝብኢ ቀርኒ አይስአኖን"
   ],
   "letter": "አ",
   "long": false,
@@ -17897,7 +17897,7 @@
  {
   "id": 1773,
   "lines": [
-   "ዓዕመይ ደዃኺሙ፣ ሥጋይ ለምሊሙ"
+   "ዓፅመይ ደዃኺሙ፣ ሥጋይ ለምሊሙ"
   ],
   "letter": "ዐ",
   "long": false,
@@ -18028,12 +18028,12 @@
  {
   "id": 1786,
   "lines": [
-   "ዐመዐኛ ዳኛ በዓል ነገርካ ከዊሉ ይምጕተካ"
+   "ዐመፀኛ ዳኛ በዓል ነገርካ ከዊሉ ይምጕተካ"
   ],
   "letter": "ዐ",
   "long": false,
   "scan": "48a",
-  "en": "A greedy judge argues for your opponent behind your back."
+  "en": "A corrupt judge argues for your opponent behind your back."
  },
  {
   "id": 1787,
@@ -18068,7 +18068,7 @@
  {
   "id": 1790,
   "lines": [
-   "ዑፍ ጭጭ ዐሐይ ብልጭ ኪብል ዝገጎዝክዎ"
+   "ዑፍ ጭጭ ፀሐይ ብልጭ ኪብል ዝገጎዝክዎ"
   ],
   "letter": "ዐ",
   "long": false,
@@ -18088,13 +18088,13 @@
  {
   "id": 1792,
   "lines": [
-   "ዒራ ዘይአፍካ ሑሃ ቆሐመሉ፣ ዒራ ዘይኵርምትኻ ጸጸር",
+   "ዒራ ዘይአፍካ ሑፃ ቆሐመሉ፣ ዒራ ዘይኵርምትኻ ጸጸር",
    "ቈርጥመሉ። ዑፍ ከምህገራ ትንቁ"
   ],
   "letter": "ዐ",
   "long": false,
   "scan": "48a",
-  "en": "With a mouth that isn't yours, taste the hot coal; with teeth that aren't yours, crack the bone. A bird jumps according to its country."
+  "en": "With a mouth that isn't yours, taste the sand; with teeth that aren't yours, crack the bone. A bird jumps according to its country."
  },
  {
   "id": 1793,
@@ -18199,12 +18199,12 @@
  {
   "id": 1803,
   "lines": [
-   "ንው ኢልክ ዘይትበኽየሉ ሞት ሕዑይ"
+   "ንው ኢልክ ዘይትበኽየሉ ሞት ሕፁይ"
   ],
   "letter": "ነ",
   "long": false,
   "scan": "48a",
-  "en": "A bachelor's death: no one says \"come\" and weeps for him."
+  "en": "A bridegroom's death: one you can't mourn by calling him back."
  },
  {
   "id": 1804,
@@ -18723,7 +18723,7 @@
  {
   "id": 1855,
   "lines": [
-   "ኪሐስሞም፣ ይሕሹም ምስ ዓዕሞም"
+   "ኪሐስሞም፣ ይሕሹም ምስ ዓፅሞም"
   ],
   "letter": "ከ",
   "long": false,
@@ -19438,7 +19438,7 @@
  {
   "id": 1926,
   "lines": [
-   "ካብ ምስተቕወዑ ምንጽርጻር፣ ከሎ ገና ሐዑር ምሕጻር"
+   "ካብ ምስተቕወዑ ምንጽርጻር፣ ከሎ ገና ሐፁር ምሕጻር"
   ],
   "letter": "ከ",
   "long": false,
@@ -19740,7 +19740,7 @@
  {
   "id": 1956,
   "lines": [
-   "ከብ ዚስበር ይሰንጠር፣ ከክብ ዚነውን ይሕዐር"
+   "ከብ ዚስበር ይሰንጠር፣ ከክብ ዚነውን ይሕፀር"
   ],
   "letter": "ከ",
   "long": false,
@@ -20517,7 +20517,7 @@
  {
   "id": 2033,
   "lines": [
-   "ሐዑር እሸኽ ሐዑር ሰብ ይጸንዕ"
+   "ሐፁር እሸኽ ሐፁር ሰብ ይጸንዕ"
   ],
   "letter": "ሐ",
   "long": false,
@@ -21090,7 +21090,7 @@
  {
   "id": 2090,
   "lines": [
-   "ወላዲኻ ከሎ ጕየ፡ ዐሐይ ከሎ ዕየ"
+   "ወላዲኻ ከሎ ጕየ፡ ፀሐይ ከሎ ዕየ"
   ],
   "letter": "ወ",
   "long": false,
@@ -21524,7 +21524,7 @@
  {
   "id": 2133,
   "lines": [
-   "ወዲ ሠራሕ ማዕዖ ዝብኢ በልዖ፡ ወዲ ላጻያይ ቁማል ወድኦ"
+   "ወዲ ሠራሕ ማዕፆ ዝብኢ በልዖ፡ ወዲ ላጻያይ ቁማል ወድኦ"
   ],
   "letter": "ወ",
   "long": false,
@@ -23060,7 +23060,7 @@
  {
   "id": 2285,
   "lines": [
-   "ዚንእደክ ጸላኢኻ፣ ዚግሥዐክ ፈታዊኻ"
+   "ዚንእደክ ጸላኢኻ፣ ዚግሥፀክ ፈታዊኻ"
   ],
   "letter": "ዘ",
   "long": false,
@@ -23557,7 +23557,7 @@
  {
   "id": 2334,
   "lines": [
-   "ዝተዓዕወ ተሐለወ፡ ዘይተዓዕወ ተባላሸወ"
+   "ዝተዓፅወ ተሐለወ፡ ዘይተዓፅወ ተባላሸወ"
   ],
   "letter": "ዘ",
   "long": false,
@@ -23567,7 +23567,7 @@
  {
   "id": 2335,
   "lines": [
-   "ዝተዓዕወ ወርቂ፡ ፥ ዘይተዓዕወ ጨርቂ"
+   "ዝተዓፅወ ወርቂ፡ ፥ ዘይተዓፅወ ጨርቂ"
   ],
   "letter": "ዘ",
   "long": false,
@@ -24310,7 +24310,7 @@
  {
   "id": 2409,
   "lines": [
-   "ዚንእደክ የጋግየክ፣ ዚግሥዐክ ይእርመክ"
+   "ዚንእደክ የጋግየክ፣ ዚግሥፀክ ይእርመክ"
   ],
   "letter": "ዘ",
   "long": false,
@@ -24852,7 +24852,7 @@
  {
   "id": 2463,
   "lines": [
-   "ደም ዝሰመየ ጭማራ ዓዕሚ ዝሰመየ እንጀራ"
+   "ደም ዝሰመየ ጭማራ ዓፅሚ ዝሰመየ እንጀራ"
   ],
   "letter": "ደ",
   "long": false,
@@ -26476,12 +26476,12 @@
  {
   "id": 2624,
   "lines": [
-   "ጕይትነት የምጽአልካ ባርነት፣ ብልህነት የምጽአልክካ ነሃነት"
+   "ጕይትነት የምጽአልካ ባርነት፣ ብልህነት የምጽአልክካ ነፃነት"
   ],
   "letter": "ገ",
   "long": false,
   "scan": "66b",
-  "en": "Mastery brings you slavery; cleverness brings you trade."
+  "en": "Mastery brings you slavery; wisdom brings you freedom."
  },
  {
   "id": 2625,
@@ -26869,12 +26869,12 @@
  {
   "id": 2663,
   "lines": [
-   "ጥቅምቲ ንቐሸ ዛሞናይ ጥዕምቲ፣ ንዓሃዳይ ሕስምቲ"
+   "ጥቅምቲ ንቐሸ ዛሞናይ ጥዕምቲ፣ ንዓፃዳይ ሕስምቲ"
   ],
   "letter": "ጠ",
   "long": false,
   "scan": "67b",
-  "en": "Tikimti: sweet for the priest of its season, bitter for the counter."
+  "en": "Tikimti: sweet for the priest of its season, bitter for the harvester."
  },
  {
   "id": 2664,
@@ -27583,12 +27583,12 @@
  {
   "id": 2734,
   "lines": [
-   "ጽሩይ ሃብቲ፡ ንዘለዓለም ርስቲ። ጽሩይ ድኽነት፣ ዳርጋ ነየነት"
+   "ጽሩይ ሃብቲ፡ ንዘለዓለም ርስቲ። ጽሩይ ድኽነት፣ ዳርጋ ነፃነት"
   ],
   "letter": "ጸ",
   "long": false,
   "scan": "69a",
-  "en": "Clean wealth is everlasting land. Clean poverty is almost trade."
+  "en": "Clean wealth is everlasting land. Clean poverty is almost freedom."
  },
  {
   "id": 2735,
@@ -27733,7 +27733,7 @@
  {
   "id": 2749,
   "lines": [
-   "ዐሐይ ምስ ዓረበ፤ ወርጎን ከየርከበ፤ እዩ ምድሪ ዝጸበበ"
+   "ፀሐይ ምስ ዓረበ፤ ወርጎን ከየርከበ፤ እዩ ምድሪ ዝጸበበ"
   ],
   "letter": "ዐ",
   "long": false,
@@ -27743,7 +27743,7 @@
  {
   "id": 2750,
   "lines": [
-   "ዐሐይ ዓረበ፣ ሰግዲ ቐረበ፡ ማይ ሰረበ"
+   "ፀሐይ ዓረበ፣ ሰግዲ ቐረበ፡ ማይ ሰረበ"
   ],
   "letter": "ዐ",
   "long": false,
@@ -27753,7 +27753,7 @@
  {
   "id": 2751,
   "lines": [
-   "ዐሐይካ አብሪቕክ፣ ንጉሥክ መሪቕክ (ተበገስ)"
+   "ፀሐይካ አብሪቕክ፣ ንጉሥክ መሪቕክ (ተበገስ)"
   ],
   "letter": "ዐ",
   "long": false,
@@ -27763,7 +27763,7 @@
  {
   "id": 2752,
   "lines": [
-   "ዐሐይ ወልወል፣ ምድሪ ጐልጐል (ይግበረልካ)"
+   "ፀሐይ ወልወል፣ ምድሪ ጐልጐል (ይግበረልካ)"
   ],
   "letter": "ዐ",
   "long": false,
@@ -27773,7 +27773,7 @@
  {
   "id": 2753,
   "lines": [
-   "ዐሐይ ዝረአዮ፣ ሰብ ከይረአዮ፣ ነይተርፍ"
+   "ፀሐይ ዝረአዮ፣ ሰብ ከይረአዮ፣ ነይተርፍ"
   ],
   "letter": "ዐ",
   "long": false,
@@ -27783,12 +27783,12 @@
  {
   "id": 2754,
   "lines": [
-   "ዑር ዝበሎ ተጠሚሩ’'ጸንሖ፣ ብላዕ ዝበሎ ተፈትፊቱ'ጸንሖ"
+   "ፁር ዝበሎ ተጠሚሩ’'ጸንሖ፣ ብላዕ ዝበሎ ተፈትፊቱ'ጸንሖ"
   ],
   "letter": "ዐ",
   "long": false,
   "scan": "69b",
-  "en": "One told \"plough\" waits yoked; one told \"eat\" waits with crumbs."
+  "en": "One told \"carry\" was found already yoked; one told \"eat\" was found with the bread already broken."
  },
  {
   "id": 2755,
@@ -27904,7 +27904,7 @@
  {
   "id": 2766,
   "lines": [
-   "ገዕዳ ሙጹ ግብሩ ፈሊጡ አብ ቤት ይሰፍር"
+   "ፀዕዳ ሙጹ ግብሩ ፈሊጡ አብ ቤት ይሰፍር"
   ],
   "letter": "ገ",
   "long": false,
@@ -28186,7 +28186,7 @@
  {
   "id": 2794,
   "lines": [
-   "ፍቕርን ጥቕምን፣ ዐሐይ ዝወቕዖ ጠስምን፣ ሐደ"
+   "ፍቕርን ጥቕምን፣ ፀሐይ ዝወቕዖ ጠስምን፣ ሐደ"
   ],
   "letter": "ፈ",
   "long": false,
