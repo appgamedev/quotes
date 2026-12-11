@@ -102,7 +102,8 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
   const R = window.RIDDLES, M = window.MONTHS, $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const norm = s => s.replace(/[፡፣፤።፥?'’()\-–—!]/g,' ').replace(/\s+/g,' ').trim()
-    .replace(/[\u1340-\u1346]/g, c => String.fromCharCode(c.charCodeAt(0) - 8));   // ፀ-series = ጸ-series
+    .replace(/[\u1340-\u1346]/g, c => String.fromCharCode(c.charCodeAt(0) - 8))    // ፀ-series = ጸ-series
+    .replace(/[\u1220-\u1227]/g, c => String.fromCharCode(c.charCodeAt(0) + 16)); // ሠ-series = ሰ-series
   const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}} };
 
   /* ---------- tabs (hash-addressable) ---------- */

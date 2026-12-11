@@ -71,7 +71,8 @@
   const text = p => p.lines.join(' ');
   // normalise Ethiopic punctuation and spacing for search
   const norm = s => s.replace(/[፡፣፤።፥፦?'’‘()\-–—,.]/g, ' ').replace(/\s+/g, ' ').trim()
-    .replace(/[\u1340-\u1346]/g, c => String.fromCharCode(c.charCodeAt(0) - 8));   // ፀ-series = ጸ-series
+    .replace(/[\u1340-\u1346]/g, c => String.fromCharCode(c.charCodeAt(0) - 8))    // ፀ-series = ጸ-series
+    .replace(/[\u1220-\u1227]/g, c => String.fromCharCode(c.charCodeAt(0) + 16)); // ሠ-series = ሰ-series
   const idx = p => norm(text(p) + ' ' + (p.en || '')).toLowerCase();
   ALL.forEach(p => p._n = idx(p));
 
@@ -108,7 +109,7 @@
   /* ---------- filters ---------- */
   const counts = {};
   ALL.forEach(p => { if (!p.long) counts[p.letter] = (counts[p.letter]||0) + 1; });
-  const ORDER = 'ሀለሐመሠረሰሸቀበተቸኀነአከወዐዘየደጀገጠጨጰጸፀፈፐ';
+  const ORDER = 'ሀለሐመረሰሸቀበተቸኀነአከወዐዘየደጀገጠጨጰጸፀፈፐ';
   const letters = Object.keys(counts).sort((a,b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   const filters = [{k:'all', label:'ኩሉ · All', wide:true},
                    ...letters.map(l => ({k:l, label:l})),
