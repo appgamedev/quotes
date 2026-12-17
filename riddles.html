@@ -22,6 +22,8 @@
 
 /* riddle game card */
 .answer{margin:-4px 0 18px;min-height:2.4em;font-family:var(--serif);font-size:1.25rem;color:var(--accent2);font-weight:600}
+.why{display:block;font-family:var(--sans);font-size:.82rem;line-height:1.5;color:var(--ink);opacity:.8;font-weight:400;margin-top:6px;padding:6px 10px;background:var(--bg);border-radius:8px}
+.why::before{content:"💡 "}
 .answer .q{color:var(--muted);font-family:var(--sans);font-size:.8rem;font-weight:400;display:block;letter-spacing:.06em}
 .score{color:var(--muted);font-size:.85rem}
 
@@ -131,13 +133,13 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
   function showScore(){ $('gScore').textContent = score.seen ? `${score.got} / ${score.seen}` : ''; }
   $('gShow').onclick = () => {
     if (revealed) return; revealed = true;
-    $('gA').innerHTML = `<span class="q">መልሲ · Answer</span>${esc(cur.a)}${cur.ae ? `<span class="en">${esc(cur.ae)}</span>` : ''}`;
+    $('gA').innerHTML = `<span class="q">መልሲ · Answer</span>${esc(cur.a)}${cur.ae ? `<span class="en">${esc(cur.ae)}</span>` : ''}${cur.ex ? `<span class="why">${esc(cur.ex)}</span>` : ''}`;
     $('gShow').hidden = true; $('gGot').hidden = false;
     score.seen++; store.set('tr_score', score); showScore();
   };
   $('gGot').onclick = () => { score.got++; store.set('tr_score', score); showScore(); toast('ጽቡቕ! · Nice'); deal(); };
   $('gNext').onclick = deal;
-  $('gShare').onclick = () => window.shareProverb({lines: cur.q, n: cur.n, en: cur.qe}, {answer: cur.a, answerEn: cur.ae});
+  $('gShare').onclick = () => window.shareProverb({lines: cur.q, n: cur.n, en: cur.qe}, {answer: cur.a, answerEn: cur.ae, explain: cur.ex});
   document.addEventListener('keydown', e => {
     if (e.target.matches('input') || $('paneR').hidden) return;
     if (e.key === 'Enter') { e.preventDefault(); revealed ? deal() : $('gShow').click(); }
@@ -148,7 +150,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
   /* ---------- riddle list ---------- */
   let showAll = false, query = '';
   const open = new Set();
-  const idx = r => norm([...r.q, r.a, r.qe || '', r.ae || ''].join(' ')).toLowerCase();
+  const idx = r => norm([...r.q, r.a, r.qe || '', r.ae || '', r.ex || ''].join(' ')).toLowerCase();
   R.forEach(r => r._n = idx(r));
   function render(){
     const items = R.filter(r => !query || r._n.includes(query));
@@ -158,14 +160,14 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
       return `<li class="rd${window.EDIT?.isFixed('riddles', r.n) ? ' fixed' : ''}" data-n="${r.n}"><span class="n">${r.n}</span>
         <div class="t">${r.q.map(l => `<span>${esc(l)}</span>`).join('')}${r.qe ? `<span class="en">${esc(r.qe)}</span>` : ''}</div>
         <span class="act">${vis ? '' : '<button class="reveal">መልሲ</button>'}<button class="ic share" aria-label="Share as pictures">⇪</button>${window.EDIT?.on ? '<button class="ic edit" aria-label="Fix spelling">✎</button>' : ''}</span>
-        ${vis ? `<div class="ans"><span class="hint">መልሲ · Answer</span>${esc(r.a)}${r.ae ? `<span class="en">${esc(r.ae)}</span>` : ''}</div>` : ''}</li>`;
+        ${vis ? `<div class="ans"><span class="hint">መልሲ · Answer</span>${esc(r.a)}${r.ae ? `<span class="en">${esc(r.ae)}</span>` : ''}${r.ex ? `<span class="why">${esc(r.ex)}</span>` : ''}</div>` : ''}</li>`;
     }).join('') : '<div class="empty">ዝተረኽበ የለን · Nothing found</div>';
   }
   $('list').onclick = e => {
     const li = e.target.closest('li'); if (!li) return;
     const n = +li.dataset.n;
     if (e.target.closest('.edit')) return window.EDIT.open('riddles', n);
-    if (e.target.closest('.share')) { const r = R.find(x => x.n === n); return window.shareProverb({lines: r.q, n, en: r.qe}, {answer: r.a, answerEn: r.ae}); }
+    if (e.target.closest('.share')) { const r = R.find(x => x.n === n); return window.shareProverb({lines: r.q, n, en: r.qe}, {answer: r.a, answerEn: r.ae, explain: r.ex}); }
     open.has(n) ? open.delete(n) : open.add(n); render();
   };
   $('showAll').onclick = () => {
@@ -203,7 +205,7 @@ li.rd .hint{color:var(--muted);font-family:var(--sans);font-size:.75rem;font-wei
       r._n = idx(r); render();
       if (cur && cur.n === r.n) {
         $('gQ').innerHTML = r.q.map(l => `<span>${esc(l)}</span>`).join('') + (r.qe ? `<span class="en">${esc(r.qe)}</span>` : '');
-        if (revealed) $('gA').innerHTML = `<span class="q">መልሲ · Answer</span>${esc(r.a)}${r.ae ? `<span class="en">${esc(r.ae)}</span>` : ''}`;
+        if (revealed) $('gA').innerHTML = `<span class="q">መልሲ · Answer</span>${esc(r.a)}${r.ae ? `<span class="en">${esc(r.ae)}</span>` : ''}${r.ex ? `<span class="why">${esc(r.ex)}</span>` : ''}`;
       }
     };
   }

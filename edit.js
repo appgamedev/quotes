@@ -23,20 +23,20 @@
   const RIDD = window.RIDDLES ? new Map(window.RIDDLES.map(r => [String(r.n), r])) : null;
   const ORIG = { proverbs: {}, riddles: {} };
   PROV?.forEach((p, id) => ORIG.proverbs[id] = { lines: [...p.lines], en: p.en || '' });
-  RIDD?.forEach((r, n) => ORIG.riddles[n] = { q: [...r.q], a: r.a, qe: r.qe || '', ae: r.ae || '' });
+  RIDD?.forEach((r, n) => ORIG.riddles[n] = { q: [...r.q], a: r.a, qe: r.qe || '', ae: r.ae || '', ex: r.ex || '' });
   // a fix is an object; older proverb fixes were a plain array of lines
   const norm1 = (kind, f) => !f ? null : (kind === 'proverbs' && Array.isArray(f) ? { lines: f } : f);
   function same(kind, v, o){
     v = norm1(kind, v); if (!o) return false;
     if (kind === 'proverbs') return v.lines.join('\n') === o.lines.join('\n') && (v.en ?? o.en) === o.en;
-    return v.q.join('\n') === o.q.join('\n') && v.a === o.a && (v.qe ?? o.qe) === o.qe && (v.ae ?? o.ae) === o.ae;
+    return v.q.join('\n') === o.q.join('\n') && v.a === o.a && (v.qe ?? o.qe) === o.qe && (v.ae ?? o.ae) === o.ae && (v.ex ?? o.ex) === o.ex;
   }
 
   function effective(kind, id){ return norm1(kind, (on && local[kind][id]) || published[kind][id] || null); }
   function applyOne(kind, id){
     const f = effective(kind, id) || {}, o = ORIG[kind][id]; if (!o) return;
     if (kind === 'proverbs' && PROV?.has(id)) { const p = PROV.get(id); p.lines = [...(f.lines || o.lines)]; p.en = f.en ?? o.en; }
-    if (kind === 'riddles' && RIDD?.has(id)) { const r = RIDD.get(id); r.q = [...(f.q || o.q)]; r.a = f.a ?? o.a; r.qe = f.qe ?? o.qe; r.ae = f.ae ?? o.ae; }
+    if (kind === 'riddles' && RIDD?.has(id)) { const r = RIDD.get(id); r.q = [...(f.q || o.q)]; r.a = f.a ?? o.a; r.qe = f.qe ?? o.qe; r.ae = f.ae ?? o.ae; r.ex = f.ex ?? o.ex; }
   }
   for (const kind of ['proverbs', 'riddles']) {
     const ids = new Set([...Object.keys(published[kind]), ...(on ? Object.keys(local[kind]) : [])]);
@@ -123,7 +123,7 @@
       <p>Fix the spelling or the translation. Put each line of a multi-line ${isP ? 'proverb' : 'riddle'} on its own line.</p>
       ${field(isP ? 'Proverb' : 'Riddle', 'text', curText, true)}
       ${field('English translation', 'en', isP ? cur.en || '' : cur.qe || '', true)}
-      ${isP ? '' : field('Answer · መልሲ', 'ans', cur.a) + field('Answer in English', 'ae', cur.ae || '')}
+      ${isP ? '' : field('Answer · መልሲ', 'ans', cur.a) + field('Answer in English', 'ae', cur.ae || '') + field('Explanation (why the answer fits)', 'ex', cur.ex || '', true)}
       ${changed ? `<label>Original</label><div class="orig">${esc(origText)}${isP ? '' : '\n→ ' + esc(o.a)}\n${esc(isP ? o.en : o.qe)}${isP ? '' : '\n→ ' + esc(o.ae)}</div>` : ''}
       <div class="row">
         ${changed ? '<button class="btn" data-a="revert">↺ Undo fix</button>' : ''}
@@ -137,7 +137,7 @@
       if (a === 'save') {
         const lines = ta.value.split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
         if (!lines.length) { ta.focus(); return; }
-        const v = isP ? { lines, en: val('en') } : { q: lines, a: val('ans'), qe: val('en'), ae: val('ae') };
+        const v = isP ? { lines, en: val('en') } : { q: lines, a: val('ans'), qe: val('en'), ae: val('ae'), ex: val('ex') };
         if (same(kind, v, o)) { delete local[kind][id]; if (published[kind][id]) local[kind][id] = structuredClone(o); }
         else local[kind][id] = v;
         commitLocal(kind, id); close(); toast('Saved. Publish when ready');

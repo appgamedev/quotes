@@ -112,7 +112,7 @@
       return {
         slides: [
           { label: 'ሕንቅሕንቅሊተይ', body: p.lines, sub: [...(p.en && showEn() ? [p.en, ''] : []), 'መልሲ ንምርኣይ ኣንሸራትቱ →  Swipe for the answer'], page: '1 / 2', num },
-          { label: 'ሕንቅሕንቅሊተይ · መልሲ', body: [opts.answer], sub: [...(opts.answerEn && showEn() ? [opts.answerEn, ''] : []), '— ' + p.lines.join(' ')], page: '2 / 2', num }
+          { label: 'ሕንቅሕንቅሊተይ · መልሲ', body: [opts.answer], sub: [...(opts.answerEn && showEn() ? [opts.answerEn, ''] : []), opts.explain && showEn() ? opts.explain : '— ' + p.lines.join(' ')], page: '2 / 2', num }
         ],
         caption: `ሕንቅሕንቅሊተይ… 🤔\n${p.lines.join('\n')}${p.en ? '\n' + p.en : ''}\n\nመልሲ ንምርኣይ ኣንሸራትቱ ➡️ Swipe for the answer\n\n— ጥንታዊ ምሳሌ\n${HANDLE}\n${TAGS} #riddles #ሕንቅሕንቅሊተይ`,
         name: i => `tigrinya-riddle-${num}-${i ? 'answer' : 'riddle'}.png`

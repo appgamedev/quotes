@@ -12,7 +12,7 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 - **Search** across all proverbs (press <kbd>/</kbd>), with matches highlighted
 - **Favourites** saved in your browser, plus copy
 - **Share as a picture**: makes a 1080×1350 Instagram-ready image (dark navy, gold ornament, bold cream text) of the proverb, or a two-picture carousel for a riddle (riddle first, answer on the next picture), tagged `@tigrinyaproverbs`. On phones it opens the share sheet, so you can pick Instagram; on computers it downloads the image. The caption with the tag and hashtags is copied to the clipboard, ready to paste.
-- **Riddles page** (`riddles.html`): all 154 riddles (ሕንቅሕንቅሊተይ) with the book's answers, a guess-the-answer game with a score, tap-to-reveal answers and search
+- **Riddles page** (`riddles.html`): all 154 riddles (ሕንቅሕንቅሊተይ) with the book's answers and a short explanation of why each answer fits, a guess-the-answer game with a score, tap-to-reveal answers and search
 - **Months** (`riddles.html#months`): the two sets of sayings for the 13 Ge'ez months, with the current month highlighted
 - Ge'ez fonts from [legally-free-geez-fonts](https://github.com/geezorg/legally-free-geez-fonts): **Brana** for proverbs by default, **Agbalumo** for headings and **Menbere** for the interface. A font picker lets readers switch the proverb font to Abyssinica SIL, Waldba Yebse, Ethiopic LeTewahedo, Menbere or Agbalumo.
 - Works on phones, has a dark mode, and needs nothing from outside the repo: all fonts are self-hosted
@@ -22,7 +22,7 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 Open the site with `?edit` at the end of the address (for example `https://appgamedev.github.io/quotes/?edit`).
 That turns on edit mode in your browser only. Visitors never see it.
 
-1. Tap **✎** next to any proverb or riddle (or **✎ Fix** on the big card), correct the text or the English translation and tap **Save**. The fix shows straight away and is kept in your browser.
+1. Tap **✎** next to any proverb or riddle (or **✎ Fix** on the big card), correct the text, the English translation or a riddle's explanation and tap **Save**. The fix shows straight away and is kept in your browser.
 2. When you're ready, tap **⇪ Publish to GitHub**. The first time, it asks for a GitHub token: create a
    [fine-grained token](https://github.com/settings/personal-access-tokens/new) with access to only the `quotes`
    repository and **Contents: Read and write** permission. The token is stored only in that browser (🔑 to change or remove it).
