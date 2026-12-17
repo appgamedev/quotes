@@ -73,6 +73,10 @@ The site will then be at `https://appgamedev.github.io/quotes/`.
 | `data/proverbs.json` | The same data as plain JSON: `id`, `lines`, `letter`, `long`, `scan` (the scan page it came from) |
 | `tools/` | The Python scripts used to extract the text from the scanned PDF |
 
+## Updating the site
+
+After changing any `.js` or `.css` file, run `python3 tools/bump_version.py`. It adds a version number to the file links in the pages, so visitors' browsers load the new files instead of old cached ones.
+
 ## About the translations
 
 The book has no translations. The English lines were written for this site, and they are fairly literal so the imagery comes through. Proverbs are idiomatic and some of the scanned text has OCR errors, so a few translations are rough guesses, marked *(text unclear in the scan)* where the Tigrinya couldn't be read. Fix them in edit mode. The source files are in `tools/translations/`.
