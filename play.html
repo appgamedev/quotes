@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>ጸወታ · Tigrinya Riddle &amp; Proverb Quiz</title>
+<meta name="description" content="A live quiz game for groups: riddles and proverbs in Tigrinya. Host on a big screen, play on your phone.">
+<meta name="theme-color" content="#1e1c2f">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="fonts.js"></script>
+<style>
+/* Game screens are always dark, like the share pictures */
+body.game{--bg:#1e1c2f;--paper:#272439;--ink:#f3ead9;--muted:#a49dba;--line:#3a3650;--accent:#d8b878;--accent2:#9fb7ff;
+  background:var(--bg);color:var(--ink);min-height:100dvh;margin:0}
+.screen{min-height:100dvh;display:flex;flex-direction:column}
+.screen[hidden]{display:none!important}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;gap:14px}
+.logo{width:84px;height:84px}
+h1.g{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,7vw,3.6rem);margin:0;line-height:1.1}
+.sub{color:var(--muted);margin:0}
+.btn.big{font-size:1.1rem;padding:14px 26px;border-radius:14px}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#1e1c2f;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+input.field{font:inherit;font-size:1.3rem;text-align:center;padding:14px;border-radius:12px;border:2px solid var(--line);
+  background:var(--paper);color:var(--ink);width:min(320px,90vw)}
+input.field:focus{outline:none;border-color:var(--accent)}
+.err{color:#ff8a8a;min-height:1.4em;margin:0}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 18px;color:var(--muted);font-size:.95rem}
+.topbar .sp{flex:1}
+.pill{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink)}
+
+/* lobby */
+.pinbox{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pin{font-family:var(--sans);font-weight:700;font-size:clamp(3rem,12vw,6rem);letter-spacing:.08em;line-height:1}
+.qr{background:#fff;padding:10px;border-radius:12px;line-height:0}
+.qr img,.qr svg{width:150px;height:150px}
+.joinurl{font-size:.95rem;color:var(--muted);word-break:break-all}
+.players{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;min-height:46px}
+.players span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-size:1.05rem;animation:pop .3s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.settings{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.settings label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);text-align:left}
+.settings select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+
+/* question */
+.qwrap{flex:1;display:flex;flex-direction:column;padding:10px 18px 18px;gap:14px;max-width:1200px;width:100%;margin:0 auto;box-sizing:border-box}
+.qtext{background:var(--paper);border-radius:18px;padding:22px;text-align:center}
+.qtext .kind{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.qtext .tx{font-family:var(--serif);font-size:clamp(1.6rem,4.6vw,3rem);line-height:1.45;margin:8px 0 0}
+.qtext .tx.cont::after{content:" …";color:var(--accent)}
+.qtext .en{color:var(--muted);font-size:clamp(.95rem,2.2vw,1.25rem);margin-top:8px}
+.mid{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.timer{--p:1;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.8rem;
+  background:conic-gradient(var(--accent) calc(var(--p)*360deg),var(--line) 0)}
+.timer b{width:68px;height:68px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.count{text-align:center;color:var(--muted);font-size:.9rem}.count b{display:block;font-size:2rem;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:200px}
+.opt{border:0;border-radius:14px;color:#fff;display:flex;align-items:center;gap:14px;padding:14px 18px;text-align:left;
+  font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.6rem);line-height:1.35;position:relative;transition:opacity .25s,transform .1s}
+.opt .sh{font-size:1.8em;line-height:1;flex:0 0 auto;font-family:system-ui}
+.opt small{display:block;font-family:var(--sans);font-style:italic;font-size:.62em;opacity:.85;margin-top:2px}
+.opt:active{transform:scale(.98)}
+.o0{background:#e21b3c}.o1{background:#1368ce}.o2{background:#c98d00}.o3{background:#26890c}
+.opts.reveal .opt:not(.right){opacity:.28}
+.opts.reveal .opt.right::after{content:"✓";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.8em}
+.bars{display:flex;gap:16px;justify-content:center;align-items:flex-end;height:120px;flex:1}
+.bar{width:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-weight:700}
+.bar i{display:block;width:100%;border-radius:6px 6px 0 0;min-height:4px}
+.why{max-width:760px;margin:0 auto;background:var(--paper);border-radius:12px;padding:10px 16px;color:var(--ink);opacity:.9;font-size:1rem;text-align:center}
+.why::before{content:"💡 "}
+
+/* leaderboard / podium */
+.board{width:min(640px,92vw);display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:12px 16px;font-size:1.15rem;animation:pop .3s}
+.row .r{width:1.6em;color:var(--accent);font-weight:700}.row .nm{flex:1;text-align:left}.row .sc{font-weight:700}
+.row .up{color:#7fd17f;font-size:.8rem;margin-left:6px}
+.podium{display:flex;align-items:flex-end;gap:14px;justify-content:center;margin-top:10px}
+.pod{width:min(160px,28vw);display:flex;flex-direction:column;align-items:center;gap:8px}
+.pod .nm{font-size:1.2rem;font-weight:600}.pod .sc{color:var(--muted)}
+.pod i{display:grid;place-items:start center;width:100%;border-radius:10px 10px 0 0;background:var(--accent);color:#1e1c2f;font-style:normal;font-weight:800;font-size:2rem;padding-top:8px}
+.pod.p1 i{height:190px}.pod.p2 i{height:140px;background:#c9c9d6}.pod.p3 i{height:100px;background:#c98d55}
+
+/* player phone */
+.pad{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.pad .opt{font-size:1.05rem;justify-content:flex-start;flex-direction:column;align-items:flex-start}
+.pad .opt .sh{font-size:2rem}
+.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+.result.ok{background:#1f6b2a}.result.no{background:#8a1f2c}
+.result .big{font-size:2.4rem;font-weight:700}
+.result .pts{background:#0003;border-radius:10px;padding:6px 16px;font-size:1.3rem}
+.wait{font-size:1.2rem;color:var(--muted)}
+.spin{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+a.home{color:var(--muted);text-decoration:none;font-size:.9rem}
+@media (max-width:600px){ .opts{grid-template-columns:1fr} .bars{height:90px} }
+</style>
+</head>
+<body class="game">
+
+<!-- START -->
+<section class="screen" id="sStart">
+  <div class="center">
+    <img class="logo" src="logo.svg" alt="">
+    <h1 class="g">ጸወታ</h1>
+    <p class="sub">Riddle &amp; proverb quiz · ሕንቅሕንቅሊተይን ምሳሌታትን</p>
+    <input class="field" id="pinIn" inputmode="numeric" maxlength="6" placeholder="Game PIN" autocomplete="off">
+    <button class="btn big gold" id="goJoin">ተጸንበር · Join</button>
+    <p class="err" id="startErr"></p>
+    <p class="sub" style="margin-top:18px">Running the game on a big screen?</p>
+    <button class="btn big ghost" id="goHost">ጸወታ ጀምር · Host a game</button>
+    <a class="home" href="index.html">← ምሳሌታት · Proverbs</a>
+  </div>
+</section>
+
+<!-- PLAYER: name -->
+<section class="screen" id="sName" hidden>
+  <div class="center">
+    <p class="sub">PIN <b id="nmPin"></b></p>
+    <input class="field" id="nameIn" maxlength="16" placeholder="ሽምካ · Your name" autocomplete="off">
+    <button class="btn big gold" id="goName">እቶ · Go</button>
+    <p class="err" id="nameErr"></p>
+  </div>
+</section>
+
+<!-- PLAYER: waiting / answering / result -->
+<section class="screen" id="sPlay" hidden>
+  <div class="topbar"><span class="pill" id="pName"></span><span class="sp"></span><span id="pScore">0</span></div>
+  <div id="pBody" class="center"></div>
+</section>
+
+<!-- HOST: lobby -->
+<section class="screen" id="sLobby" hidden>
+  <div class="center">
+    <p class="sub">Join on your phone at <b class="joinurl" id="joinUrl"></b> with this PIN</p>
+    <div class="pinbox"><div class="pin" id="pinShow">······</div><div class="qr" id="qr"></div></div>
+    <p class="err" id="hostErr"></p>
+    <div class="players" id="plist"></div>
+    <p class="sub" id="pcount">Waiting for players…</p>
+    <div class="settings">
+      <label>Questions about<select id="setKind">
+        <option value="mix">Riddles + proverbs</option><option value="riddle">ሕንቅሕንቅሊተይ · Riddles</option><option value="proverb">ምሳሌ · Finish the proverb</option></select></label>
+      <label>Questions<select id="setN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+      <label>Time<select id="setT"><option value="15">15 s</option><option value="20" selected>20 s</option><option value="30">30 s</option></select></label>
+      <label>On phones<select id="setShow"><option value="1" selected>Show answers</option><option value="0">Colours only</option></select></label>
+    </div>
+    <button class="btn big gold" id="startGame" disabled>ጀምር · Start</button>
+  </div>
+</section>
+
+<!-- HOST: question / reveal -->
+<section class="screen" id="sQ" hidden>
+  <div class="topbar"><span class="pill" id="qNum"></span><span class="sp"></span><span>PIN <b id="qPin"></b></span></div>
+  <div class="qwrap">
+    <div class="qtext"><div class="kind" id="qKind"></div><div class="tx" id="qTx"></div><div class="en" id="qEn"></div></div>
+    <div class="mid">
+      <div class="timer" id="timer"><b id="tLeft">20</b></div>
+      <div class="bars" id="bars" hidden></div>
+      <div class="count" id="ansCount"><b>0</b>answers</div>
+    </div>
+    <div class="why" id="qWhy" hidden></div>
+    <div class="opts" id="qOpts"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn ghost" id="skip">Skip ⏭</button>
+      <button class="btn gold" id="next" hidden>ቀጽል · Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOST: leaderboard / podium -->
+<section class="screen" id="sBoard" hidden>
+  <div class="center">
+    <h1 class="g" id="bTitle">Leaderboard</h1>
+    <div class="podium" id="podium" hidden></div>
+    <div class="board" id="board"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn big gold" id="bNext">ቀጽል · Next</button>
+      <button class="btn big ghost" id="again" hidden>እንደገና · Play again</button>
+    </div>
+  </div>
+</section>
+
+<script src="proverbs.js"></script>
+<script src="extras.js"></script>
+<script src="corrections.js"></script>
+<script>window.EDIT_NO_UI = true;</script>
+<script src="edit.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SHAPES = ['▲', '◆', '●', '■'];
+const params = new URLSearchParams(location.search);
+const show = id => document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== id);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const PREFIX = 'tigrinyaproverbs-quiz-';
+
+/* ---------------- connection layer ----------------
+   Default: PeerJS (WebRTC, phones connect straight to the host).
+   ?local=1 : BroadcastChannel between tabs of one browser, for testing. */
+const LOCAL = params.has('local');
+function hostNet(pin, onConn, onReady, onError){
+  if (LOCAL) {
+    const bc = new BroadcastChannel(PREFIX + pin), conns = new Map();
+    bc.onmessage = ({data}) => {
+      if (data.to !== 'host') return;
+      let c = conns.get(data.from);
+      if (!c) {
+        c = { id: data.from, handlers: [], send: m => bc.postMessage({to: data.from, m}), on: (ev, f) => ev === 'data' && c.handlers.push(f) };
+        conns.set(data.from, c); onConn(c);
+      }
+      if (data.m) c.handlers.forEach(f => f(data.m));
+    };
+    setTimeout(onReady, 0); return;
+  }
+  const peer = new Peer(PREFIX + pin, { debug: 0 });
+  peer.on('open', onReady);
+  peer.on('error', e => onError(e.type));
+  peer.on('connection', c => {
+    const w = { id: c.peer, handlers: [], closeH: [], send: m => { try { c.open && c.send(m); } catch {} },
+      on: (ev, f) => (ev === 'data' ? w.handlers : w.closeH).push(f) };
+    c.on('data', m => w.handlers.forEach(f => f(m)));
+    c.on('close', () => w.closeH.forEach(f => f()));
+    c.on('open', () => onConn(w));
+  });
+}
+function playerNet(pin, onData, onOpen, onError){
+  if (LOCAL) {
+    const me = 'p' + Math.random().toString(36).slice(2, 9), bc = new BroadcastChannel(PREFIX + pin);
+    bc.onmessage = ({data}) => data.to === me && onData(data.m);
+    const send = m => bc.postMessage({to: 'host', from: me, m});
+    setTimeout(() => onOpen(send), 0); return;
+  }
+  const peer = new Peer({ debug: 0 });
+  peer.on('error', e => onError(e.type));
+  peer.on('open', () => {
+    const c = peer.connect(PREFIX + pin, { reliable: true });
+    const t = setTimeout(() => onError('peer-unavailable'), 12000);
+    c.on('open', () => { clearTimeout(t); onOpen(m => { try { c.send(m); } catch {} }); });
+    c.on('data', onData);
+    c.on('close', () => onError('closed'));
+  });
+}
+
+/* ---------------- questions ---------------- */
+const R = (window.RIDDLES || []);
+const P = (window.PROVERBS || []).filter(p => !p.long && !/unclear/.test(p.en || '') && !p.lines.join(' ').includes('/'));
+function proverbHalves(p){
+  const t = p.lines.join(' ').replace(/[።፡\s]+$/, '');
+  const parts = t.split(/[፣፤]\s*/);
+  if (parts.length !== 2) return null;
+  if (!parts.every(x => { const n = x.split(/\s+/).length; return n >= 2 && n <= 7; })) return null;
+  return parts;
+}
+const PH = P.map(p => ({ p, h: proverbHalves(p) })).filter(x => x.h);
+function makeQuestion(kind, used){
+  if (kind === 'riddle') {
+    const pool = R.filter(r => !used.has('r' + r.n) && r.ae && !/unclear/.test(r.ex || ''));
+    const r = pool[Math.random() * pool.length | 0]; used.add('r' + r.n);
+    const wrong = shuffle(R.filter(x => x.a !== r.a && x.ae !== r.ae)).slice(0, 12);
+    const picks = []; for (const w of wrong) if (picks.length < 3 && !picks.some(x => x.a === w.a)) picks.push(w);
+    const opts = shuffle([{ tx: r.a, en: r.ae, ok: true }, ...picks.map(w => ({ tx: w.a, en: w.ae }))]);
+    return { kind: 'riddle', label: 'ሕንቅሕንቅሊተይ · Riddle', tx: r.q.join(' '), en: r.qe, opts, why: r.ex, num: r.n };
+  }
+  const pool = PH.filter(x => !used.has('p' + x.p.id));
+  const x = pool[Math.random() * pool.length | 0]; used.add('p' + x.p.id);
+  const len = x.h[1].length;
+  const others = shuffle(PH.filter(y => y.p.id !== x.p.id && Math.abs(y.h[1].length - len) < 14)).slice(0, 3);
+  const opts = shuffle([{ tx: x.h[1], ok: true }, ...others.map(y => ({ tx: y.h[1] }))]);
+  return { kind: 'proverb', label: 'ምሳሌ ኣማልእ · Finish the proverb', tx: x.h[0], cont: true, en: '', opts, why: x.p.en, num: x.p.id };
+}
+
+/* ================= HOST ================= */
+function host(){
+  const pin = String(100000 + Math.random() * 900000 | 0);
+  const players = new Map();   // name -> {name, score, streak, conn, answer}
+  let st = { phase: 'lobby', i: -1, qs: [], q: null, t0: 0, limit: 20, timer: null };
+  show('sLobby');
+  const joinUrl = location.origin + location.pathname + '?pin=' + pin + (LOCAL ? '&local=1' : '');
+  $('joinUrl').textContent = location.host + location.pathname.replace(/[^/]*$/, '') + 'play.html';
+  $('pinShow').textContent = pin; $('qPin').textContent = pin;
+  try { const qr = qrcode(0, 'M'); qr.addData(joinUrl); qr.make(); $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0 }); } catch {}
+
+  const drawLobby = () => {
+    $('plist').innerHTML = [...players.values()].map(p => `<span>${esc(p.name)}</span>`).join('');
+    $('pcount').textContent = players.size ? `${players.size} player${players.size > 1 ? 's' : ''} joined` : 'Waiting for players…';
+    $('startGame').disabled = !players.size;
+  };
+  const send = (p, m) => p.conn?.send(m);
+  const ranked = () => [...players.values()].sort((a, b) => b.score - a.score);
+
+  hostNet(pin, conn => {
+    let me = null;
+    conn.on('data', m => {
+      if (m.t === 'join') {
+        const name = String(m.name || '').trim().slice(0, 16);
+        if (!name) return;
+        const existing = players.get(name.toLowerCase());
+        if (existing && existing.conn !== conn && st.phase === 'lobby' && existing.alive) return conn.send({ t: 'nameTaken' });
+        me = existing || { name, score: 0, streak: 0, last: 0 };
+        me.conn = conn; me.alive = true; players.set(name.toLowerCase(), me);
+        conn.send({ t: 'welcome', name: me.name, score: me.score });
+        if (st.phase === 'lobby') drawLobby();
+        else if (st.phase === 'question') sendQuestion(me);
+      }
+      if (m.t === 'answer' && me && st.phase === 'question' && m.i === st.i && me.answer == null) {
+        me.answer = m.c; me.at = performance.now() - st.t0;
+        updateCount();
+        if ([...players.values()].filter(p => p.alive).every(p => p.answer != null)) reveal();
+      }
+    });
+    conn.on('close', () => { if (me) { me.alive = false; if (st.phase === 'lobby') { players.delete(me.name.toLowerCase()); drawLobby(); } } });
+  }, () => {}, err => { $('hostErr').textContent = err === 'unavailable-id' ? 'That PIN is taken; reload for a new one.' : 'Connection problem (' + err + '). Check your internet and reload.'; });
+
+  $('startGame').onclick = () => {
+    const kind = $('setKind').value, n = +$('setN').value;
+    st.limit = +$('setT').value; st.showOnPhone = $('setShow').value === '1';
+    const used = new Set();
+    st.qs = Array.from({ length: n }, (_, k) => makeQuestion(kind === 'mix' ? (k % 2 ? 'proverb' : 'riddle') : kind, used));
+    st.i = -1; players.forEach(p => { p.score = 0; p.streak = 0; p.last = 0; });
+    nextQuestion();
+  };
+
+  function sendQuestion(p){
+    const q = st.q;
+    send(p, { t: 'q', i: st.i, total: st.qs.length, label: q.label, time: st.limit,
+      tx: st.showOnPhone ? q.tx : '', opts: q.opts.map(o => st.showOnPhone ? { tx: o.tx, en: o.en } : {}) });
+  }
+  function updateCount(){
+    $('ansCount').innerHTML = `<b>${[...players.values()].filter(p => p.answer != null).length}</b>answers`;
+  }
+  function nextQuestion(){
+    st.i++;
+    if (st.i >= st.qs.length) return finish();
+    st.q = st.qs[st.i]; st.phase = 'question';
+    players.forEach(p => { p.answer = null; p.last = 0; });
+    show('sQ');
+    $('qNum').textContent = `${st.i + 1} / ${st.qs.length}`;
+    $('qKind').textContent = st.q.label;
+    $('qTx').textContent = st.q.tx; $('qTx').classList.toggle('cont', !!st.q.cont);
+    $('qEn').textContent = st.q.en || ''; $('qEn').hidden = !st.q.en;
+    $('qWhy').hidden = true; $('bars').hidden = true; $('timer').hidden = false; $('ansCount').hidden = false;
+    $('next').hidden = true; $('skip').hidden = false;
+    $('qOpts').className = 'opts';
+    $('qOpts').innerHTML = st.q.opts.map((o, k) => `<div class="opt o${k}"><span class="sh">${SHAPES[k]}</span><span>${esc(o.tx)}${o.en ? `<small class="en">${esc(o.en)}</small>` : ''}</span></div>`).join('');
+    updateCount();
+    st.t0 = performance.now();
+    players.forEach(p => p.alive && sendQuestion(p));
+    clearInterval(st.timer);
+    st.timer = setInterval(() => {
+      const left = Math.max(0, st.limit - (performance.now() - st.t0) / 1000);
+      $('tLeft').textContent = Math.ceil(left);
+      $('timer').style.setProperty('--p', left / st.limit);
+      if (left <= 0) reveal();
+    }, 100);
+  }
+  function reveal(){
+    if (st.phase !== 'question') return;
+    st.phase = 'reveal'; clearInterval(st.timer);
+    const right = st.q.opts.findIndex(o => o.ok);
+    const counts = [0, 0, 0, 0];
+    players.forEach(p => {
+      if (p.answer != null) counts[p.answer]++;
+      const ok = p.answer === right;
+      p.last = ok ? Math.round(1000 * (1 - Math.min(1, p.at / 1000 / st.limit) / 2)) + Math.min(500, p.streak * 100) : 0;
+      p.streak = ok ? p.streak + 1 : 0; p.score += p.last;
+    });
+    const order = ranked();
+    players.forEach(p => send(p, { t: 'result', ok: p.answer === right, answered: p.answer != null, points: p.last,
+      score: p.score, rank: order.indexOf(p) + 1, streak: p.streak, right: st.q.opts[right].tx }));
+    $('qOpts').className = 'opts reveal';
+    [...$('qOpts').children].forEach((el, k) => el.classList.toggle('right', k === right));
+    const max = Math.max(1, ...counts);
+    $('bars').innerHTML = counts.map((c, k) => `<div class="bar">${c}<i class="o${k}" style="height:${Math.round(c / max * 80) + 4}px"></i>${SHAPES[k]}</div>`).join('');
+    $('bars').hidden = false; $('timer').hidden = true; $('ansCount').hidden = true;
+    if (st.q.why) { $('qWhy').textContent = st.q.why; $('qWhy').hidden = false; }
+    $('skip').hidden = true; $('next').hidden = false;
+  }
+  $('skip').onclick = reveal;
+  $('next').onclick = () => (st.i + 1 >= st.qs.length ? finish() : board());
+  function board(){
+    st.phase = 'board'; show('sBoard');
+    $('bTitle').textContent = 'Leaderboard'; $('podium').hidden = true; $('again').hidden = true; $('bNext').hidden = false;
+    $('board').innerHTML = ranked().slice(0, 5).map((p, k) =>
+      `<div class="row"><span class="r">${k + 1}</span><span class="nm">${esc(p.name)}${p.streak > 1 ? ` <span class="up">🔥${p.streak}</span>` : ''}</span><span class="sc">${p.score}</span></div>`).join('');
+  }
+  $('bNext').onclick = nextQuestion;
+  function finish(){
+    st.phase = 'end'; show('sBoard'); clearInterval(st.timer);
+    const order = ranked();
+    $('bTitle').textContent = 'ዕወት! · Winners'; $('bNext').hidden = true; $('again').hidden = false;
+    const top = order.slice(0, 3), slots = [[top[1], 'p2', 2], [top[0], 'p1', 1], [top[2], 'p3', 3]];
+    $('podium').innerHTML = slots.filter(s => s[0]).map(([p, c, r]) => `<div class="pod ${c}"><span class="nm">${esc(p.name)}</span><span class="sc">${p.score}</span><i>${r}</i></div>`).join('');
+    $('podium').hidden = false;
+    $('board').innerHTML = order.slice(3, 10).map((p, k) => `<div class="row"><span class="r">${k + 4}</span><span class="nm">${esc(p.name)}</span><span class="sc">${p.score}</span></div>`).join('');
+    order.forEach((p, k) => send(p, { t: 'end', rank: k + 1, score: p.score, of: order.length }));
+  }
+  $('again').onclick = () => { st.phase = 'lobby'; show('sLobby'); players.forEach((p, k) => { if (!p.alive) players.delete(k); }); drawLobby();
+    players.forEach(p => send(p, { t: 'lobby' })); };
+}
+
+/* ================= PLAYER ================= */
+function player(pin){
+  let sendUp = null, myName = '', curQ = null, answered = false;
+  $('nmPin').textContent = pin; show('sName'); setTimeout(() => $('nameIn').focus(), 50);
+  const body = html => { $('pBody').className = 'center'; $('pBody').innerHTML = html; };
+  const waiting = msg => body(`<div class="spin"></div><p class="wait">${msg}</p>`);
+  const onData = m => {
+    if (m.t === 'nameTaken') { show('sName'); $('nameErr').textContent = 'That name is taken. Try another.'; return; }
+    if (m.t === 'welcome') { myName = m.name; $('pName').textContent = m.name; $('pScore').textContent = m.score; show('sPlay');
+      waiting('You\'re in! See your name on the big screen.<br>ተጸንቢርካ ኣለኻ!'); }
+    if (m.t === 'lobby') waiting('Get ready for the next game…');
+    if (m.t === 'q') {
+      curQ = m; answered = false;
+      $('pBody').className = 'pad';
+      $('pBody').innerHTML = m.opts.map((o, k) => `<button class="opt o${k}" data-k="${k}"><span class="sh">${SHAPES[k]}</span>${o.tx ? `<span>${esc(o.tx)}${o.en ? `<small>${esc(o.en)}</small>` : ''}</span>` : ''}</button>`).join('');
+    }
+    if (m.t === 'result') {
+      $('pScore').textContent = m.score;
+      $('pBody').className = 'result ' + (m.ok ? 'ok' : 'no');
+      $('pBody').innerHTML = m.ok
+        ? `<div class="big">✓ ቅኑዕ! Correct</div><div class="pts">+${m.points}</div>${m.streak > 1 ? `<div>🔥 ${m.streak} in a row</div>` : ''}<div>You're #${m.rank}</div>`
+        : `<div class="big">${m.answered ? '✗ Not quite' : '⏰ Time\'s up'}</div><div>Answer: <b>${esc(m.right)}</b></div><div>You're #${m.rank}</div>`;
+    }
+    if (m.t === 'end') body(`<div style="font-size:3rem">${m.rank === 1 ? '🏆' : m.rank <= 3 ? '🎉' : '👏'}</div>
+      <h1 class="g">#${m.rank} of ${m.of}</h1><p class="sub">${m.score} points</p><a class="home" href="index.html">← ምሳሌታት · Proverbs</a>`);
+  };
+  $('pBody').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || answered || !curQ) return;
+    answered = true; sendUp({ t: 'answer', i: curQ.i, c: +b.dataset.k });
+    [...$('pBody').children].forEach(x => x.style.opacity = x === b ? 1 : .25);
+    setTimeout(() => answered && waiting('Answer sent… waiting for the others'), 350);
+  });
+  const go = () => {
+    const name = $('nameIn').value.trim();
+    if (!name) return;
+    $('nameErr').textContent = 'Connecting…';
+    if (sendUp) return sendUp({ t: 'join', name });
+    playerNet(pin, onData, s => { sendUp = s; s({ t: 'join', name }); },
+      err => { show('sName'); $('nameErr').textContent = err === 'peer-unavailable' ? 'No game with that PIN. Check the number on the big screen.' : 'Lost connection to the game. Reload to rejoin.'; sendUp = null; });
+  };
+  $('goName').onclick = go;
+  $('nameIn').onkeydown = e => e.key === 'Enter' && go();
+}
+
+/* ---------------- start ---------------- */
+$('goHost').onclick = host;
+const joinWith = pin => /^\d{6}$/.test(pin) ? player(pin) : ($('startErr').textContent = 'Enter the 6-digit PIN from the big screen.');
+$('goJoin').onclick = () => joinWith($('pinIn').value.trim());
+$('pinIn').onkeydown = e => e.key === 'Enter' && $('goJoin').click();
+if (params.get('pin')) joinWith(params.get('pin'));
+})();
+</script>
+</body>
+</html>

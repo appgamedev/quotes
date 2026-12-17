@@ -17,6 +17,21 @@ A small, dependency-free web app for browsing **2,877 old Tigrinya proverbs** fr
 - Ge'ez fonts from [legally-free-geez-fonts](https://github.com/geezorg/legally-free-geez-fonts): **Brana** for proverbs by default, **Agbalumo** for headings and **Menbere** for the interface. A font picker lets readers switch the proverb font to Abyssinica SIL, Waldba Yebse, Ethiopic LeTewahedo, Menbere or Agbalumo.
 - Works on phones, has a dark mode, and needs nothing from outside the repo: all fonts are self-hosted
 
+## Quiz game (Kahoot-style)
+
+`play.html` is a live quiz for groups. The host opens **🎮 ጸወታ · Play** on a laptop or TV and taps **Host a game**.
+Players join on their phones by scanning the QR code or typing the 6-digit PIN, then enter a name.
+
+- Questions are riddles (pick the answer) and "finish the proverb" (pick the second half), or a mix
+- 5–20 questions, 15/20/30 seconds each; faster correct answers score more, with a bonus for streaks
+- After each question: the right answer, the explanation, how many picked each option, then the leaderboard
+- Podium for the top three at the end, and **Play again** keeps the same players
+
+Phones connect straight to the host's browser over WebRTC using [PeerJS](https://peerjs.com) (its free public
+connection server), so no account or backend is needed. Everyone needs internet. On some strict networks (some
+office or mobile networks) a phone may fail to connect; switching that phone to Wi-Fi usually fixes it.
+To try it alone, open `play.html?local=1` in several tabs of one browser.
+
 ## Fixing spelling
 
 Open the site with `?edit` at the end of the address (for example `https://appgamedev.github.io/quotes/?edit`).
@@ -46,6 +61,8 @@ The site will then be at `https://appgamedev.github.io/quotes/`.
 | `riddles.html` | Riddles and month sayings page |
 | `style.css` | Styles shared by both pages |
 | `extras.js` | Riddles with answers, and month sayings |
+| `play.html` | Kahoot-style quiz game |
+| `lib/` | PeerJS and qrcode-generator (MIT), used by the game |
 | `fonts.js` | Font picker |
 | `share.js` | Builds the share picture and handles sharing |
 | `edit.js` | Edit mode for fixing spelling and publishing fixes |

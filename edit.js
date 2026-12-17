@@ -49,7 +49,7 @@
     isFixed: (kind, id) => !!effective(kind, String(id)),
     open: (kind, id) => openEditor(kind, String(id)),
   };
-  if (!on) return;
+  if (!on || window.EDIT_NO_UI) return;   // the game page applies fixes but shows no edit tools
 
   /* ---------- styles ---------- */
   const st = document.createElement('style');

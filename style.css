@@ -95,3 +95,6 @@ kbd{font-family:var(--sans);font-size:.75em;border:1px solid var(--line);border-
 .no-en .en{display:none!important}
 .entoggle{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem;margin:10px 0 0 14px;cursor:pointer}
 .entoggle input{accent-color:var(--accent)}
+
+/* never let a display rule override the hidden attribute */
+[hidden]{display:none!important}
