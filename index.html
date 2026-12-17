@@ -12,8 +12,8 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=202612171656">
-<script src="fonts.js?v=202612171656"></script>
+<link rel="stylesheet" href="style.css?v=202612171659">
+<script src="fonts.js?v=202612171659"></script>
 </head>
 <body>
 <div class="band" aria-hidden="true"></div>
@@ -54,10 +54,10 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="proverbs.js?v=202612171656"></script>
-<script src="corrections.js?v=202612171656"></script>
-<script src="edit.js?v=202612171656"></script>
-<script src="share.js?v=202612171656"></script>
+<script src="proverbs.js?v=202612171659"></script>
+<script src="corrections.js?v=202612171659"></script>
+<script src="edit.js?v=202612171659"></script>
+<script src="share.js?v=202612171659"></script>
 <script>
 (() => {
   const ALL = window.PROVERBS || [];
@@ -121,10 +121,16 @@
   $('chips').onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
     filter = b.dataset.k;
+    if (query) { query = ''; $('q').value = ''; }
     [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', c === b));
     apply();
   };
-  let t; $('q').oninput = e => { clearTimeout(t); t = setTimeout(() => { query = norm(e.target.value).toLowerCase(); apply(); }, 120); };
+  let t; $('q').oninput = e => { clearTimeout(t); t = setTimeout(() => {
+    query = norm(e.target.value).toLowerCase();
+    // search always covers every proverb: typing resets a letter / favourites filter to "All"
+    if (query && filter !== 'all') { filter = 'all'; [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', c.dataset.k === 'all')); }
+    apply();
+  }, 120); };
 
   /* ---------- list (incremental render) ---------- */
   const PAGE = 80; let shown = 0;
